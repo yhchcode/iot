@@ -230,16 +230,16 @@
     color:#4d7c9f;font-size:14px;pointer-events:none;
   }
 
-  .chips{flex:none;display:flex;gap:8px;padding:0 14px 10px;}
+  .chips{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 7px;padding:0 14px 10px;}
   .chip{
-    flex:1 1 0;min-width:0;height:28px;display:grid;place-items:center;
+    height:26px;display:grid;place-items:center;
     border:1px solid rgba(60,150,210,.2);background:rgba(8,22,38,.7);
-    color:#7fa6c4;font-size:11px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;
+    color:#7fa6c4;font-size:11px;letter-spacing:0;cursor:pointer;overflow:hidden;
     border-radius:2px;transition:.18s;position:relative;overflow:hidden;
   }
   .chip:hover{color:#cbeaff;border-color:rgba(34,230,255,.45);}
   .chip.active{color:#04121d;background:linear-gradient(180deg,#5ceaff,#18b9d8);border-color:#5ceaff;font-weight:600;box-shadow:0 0 18px -4px rgba(34,230,255,.85);}
-  .chip b{margin-left:3px;font-family:var(--mono);font-size:9.5px;opacity:.75;}
+  .chip b{margin-left:5px;font-family:var(--mono);font-size:10px;opacity:.75;}
 
   .dev-list{
     flex:1;min-height:0;overflow-y:auto;padding:2px 14px 10px;
@@ -335,7 +335,7 @@
   }
   .hero-eyebrow .blip{width:6px;height:6px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.2s infinite;}
   .hero h2{
-    margin:clamp(6px,1.2vh,14px) 0 0;font-size:calc(clamp(24px,3.89vmin,64px) * var(--nk,1));font-weight:700;letter-spacing:.08em;line-height:1.1;
+    margin:clamp(6px,1.2vh,14px) 0 0;font-size:calc(clamp(24px,3.89vmin,64px) * var(--nk,1));font-weight:700;letter-spacing:.08em;line-height:1.1;text-wrap:balance;
     color:#f2fbff;text-shadow:0 0 34px rgba(34,230,255,.35);
   }
   .hero-tags{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;}
@@ -548,7 +548,7 @@
 
   /* ================= 全局浮层 ================= */
   .toasts{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:99;
+    position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:99;
     display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;
   }
   .toast{
@@ -650,7 +650,7 @@
         <b id="clock">--:--:--</b>
         <span id="date">--</span>
       </div>
-      <div class="live-pill"><i></i>LIVE <b id="onlineStat">0/44</b></div>
+      <div class="live-pill"><i></i>LIVE <b id="onlineStat">0/69</b></div>
       <div class="ring-wrap" title="自动刷新倒计时">
         <svg width="40" height="40" viewBox="0 0 40 40">
           <circle class="track" cx="20" cy="20" r="16"></circle>
@@ -788,11 +788,11 @@
   const API_KEY = "GiBSgTpFCfMdRPaC3R4PzZ38traYT66s";
   const BASE = "https://shurui.online-office.net/openapi/v1/app/58431a27dffe5ebbed80ef7a/entry/";
 
-  /* 设备字段别名来自《设备字段对应别名/字段对应别名.xlsx》
+  /* 设备字段别名来自《设备字段对应别名/字段对应别名.xlsx》，已按接口实际返回字段对齐
      每条字段 [接口字段, 显示名, 单位]，标签内的单位已拆到第三项 */
   const DEVICE_DEFS = [
     { id:"d01", name:"塑缆车间1号铠装机", group:"塑缆车间", short:"塑缆", model:"铠装机", entry:"5ed01edc3738a2e2ac6a2e19",
-      fields:[["test_1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["8","绕包1转速","m/min"],["9","绕包2转速","m/min"],["10","绕包3转速","m/min"],["11","绕包1变频故障"],["12","绕包2变频故障"],["13","绕包3变频故障"],["14","牵引变频故障"]] },
+      fields:[["test_1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["8","绕包1转速","m/min"],["9","绕包2转速","m/min"],["10","绕包3转速","m/min"],["11","绕包1变频故障"],["12","绕包2变频故障"],["13","绕包3变频故障"],["7","绕包3节距"]] },
     { id:"d02", name:"塑缆车间2号铠装机", group:"塑缆车间", short:"塑缆", model:"铠装机", entry:"54caa20b2e5fe75e7bf7f7e1",
       fields:[["1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["7","绕包3节距"],["8","绕包1转速","m/min"],["9","绕包2转速","m/min"],["10","绕包3转速","m/min"],["11","绕包1变频故障"],["12","绕包2变频故障"],["13","绕包3变频故障"],["14","牵引变频故障"]] },
     { id:"d03", name:"塑缆车间1号挤出机", group:"塑缆车间", short:"塑缆", model:"挤出机", entry:"50cc5734853b26f52ef9e9c6",
@@ -809,7 +809,7 @@
       fields:[["ZS","主轴转速"],["FJZS","辅机转速"],["QYZS","牵引转速"],["XSD","线速度"],["SCJM","生产计米"]] },
     { id:"d09", name:"交联1-铜带屏蔽机（600华新）", group:"交联车间", short:"交联", model:"屏蔽机", entry:"53469345991efbe6e0d7b83a",
       fields:[["b1","线速度"],["b2","计米"],["b3","主机电流显示"],["b4","螺杆转速显示"],["b5","主机设定值","%"],["b6","辅牵电流显示"],["b7","辅牵转速显示"],["b8","主牵电流显示"],["b9","主牵转速显示"],["b10","牵引设定值","%"],["b11","张力设定值","%"],["b12","高速设定值","%"],["b13","低速设定值","%"]] },
-    { id:"d10", name:"1-铠装机（800钢带苏阳）", group:"交联车间", short:"交联", model:"铠装机", entry:"53469345991efbe6e0d7b83a",
+    { id:"d10", name:"1-铠装机（800钢带苏阳）", group:"交联车间", short:"交联", model:"铠装机", entry:"593493fcf7a0b3c221e4279d",
       fields:[["b1","牵引速度设定"],["b2","1#非金属绕包转数"],["b3","钢带转速"],["b4","2#非金属绕包转速"],["b5","线速度"],["b6","计米显示"],["b7","1#非金属绕包节距"],["b8","钢带节距"],["b9","2#非金属绕包节距"],["b10","整机点动"],["b11","绕包点动"],["b12","计米长度"],["b13","牵引启动"],["b14","1#非金属绕包启动"],["b15","钢带启动"],["b16","2#非金属绕包启动"]] },
     { id:"d11", name:"2-铠装机（800钢带苏阳）", group:"交联车间", short:"交联", model:"铠装机", entry:"531a329da7c1892893096a5b",
       fields:[["b1","牵引速度设定"],["b2","1#非金属绕包转数"],["b3","钢带转速"],["b4","2#非金属绕包转速"],["b5","线速度"],["b6","计米显示"],["b7","1#非金属绕包节距"],["b8","钢带节距"],["b9","2#非金属绕包节距"],["b10","整机点动"],["b11","绕包点动"],["b12","计米长度"],["b13","牵引启动"],["b14","1#非金属绕包启动"],["b15","钢带启动"],["b16","2#非金属绕包启动"]] },
@@ -858,27 +858,77 @@
     { id:"d33", name:"新交联35kV智能电表", group:"智能电表", short:"电表", model:"电表", entry:"5876bfc6ca78ae63c2f4445f",
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
     { id:"d34", name:"3-大拉机（永雄）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"5dab7c5acd90d942ecb4f1fd",
-      fields:[["BS_point01","预设速度"],["BS_point02","运行速度"],["BS_point03","出线线径"],["BS_point04","#1预设长度"],["BS_point05","#2预设长度"],["BS_point06","#1计米器长度"],["BS_point07","#2计米器长度"],["BS_point08","#1重量"],["BS_point09","#2重量"],["BS_point10","润滑油温"],["BS_point11","拉丝液温"],["BS_point12","退火水温"]] },
+      fields:[["point01","预设速度"],["point02","运行速度"],["point03","出线线径"],["point04","#1预设长度"],["point05","#2预设长度"],["point06","#1计米器长度"],["point07","#2计米器长度"],["point08","#1重量"],["point09","#2重量"],["point10","润滑油温"],["point11","拉丝液温"],["point12","退火水温"]] },
     { id:"d35", name:"3-大拉机（永雄）1号线径仪", group:"拉丝车间", short:"拉丝", model:"线径仪", entry:"52652d0e619b7893cb45f516",
       fields:[["point01","实际线径"],["point02","按钮1"],["point03","按钮2"],["point04","按钮3"],["point05","按钮4"]] },
     { id:"d36", name:"3-大拉机（永雄）2号线径仪", group:"拉丝车间", short:"拉丝", model:"线径仪", entry:"57db6dd053789f5b730a51c9",
-      fields:[["BS2_point01","实际线径"]] },
-    { id:"d37", name:"5-框绞机（84盘合宁）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5bcd2ef8db4ab59ae874032e",
-      fields:[["point01","生产线速度"],["point02","内屏挤出机转速"],["point03","绝缘挤出机转速"],["point04","外屏挤出机转速"],["point05","放线架1速度"],["point06","放线架1转矩"],["point07","放线架2速度"],["point08","放线架2转矩"],["point09","辅助牵引1主驱动转矩"],["point10","浮动转向轮1位置"],["point11","浮动转向轮1压力"],["point12","储线器1位置"],["point13","储线器1张力"],["point14","储线器1速度"],["point15","前预热器功率"],["point16","前预热器电压"],["point17","前预热器频率"],["point18","前预热器电流"],["point19","前预热器能量"],["point20","后预热器功率"],["point21","后预热器电压"],["point22","后预热器频率"],["point23","后预热器电流"],["point24","后预热器空气温度","℃"],["point25","后预热器相对湿度"],["point26","后预热器冷却水温度","℃"],["point27","逆变器冷却水流量"],["point28","电容器冷却水流量"],["point29","变压器冷却水流量"],["point30","电感器冷却水流量"],["point31","感应线圈氮气压力"],["point32","感应线圈氮气压差"],["point33","上牵引速度"],["point34","上牵引转矩"],["point35","上牵引皮带张力"],["point36","上牵引位置"],["point37","上牵引夹线器压力"],["point38","上牵引制动器压力"],["point39","内屏挤出机转矩"],["point40","内屏熔融压力1"],["point41","内屏熔融温度","℃"],["point42","内屏1区温度","℃"],["point43","内屏2区温度","℃"],["point44","内屏3区温度","℃"],["point45","内屏4区温度","℃"],["point46","内屏5区温度","℃"],["point47","内屏6区温度","℃"],["point48","内屏7区温度","℃"],["point49","绝缘挤出机转矩"],["point50","绝缘熔融压力1"],["point51","绝缘熔融温度","℃"],["point52","绝缘1区温度","℃"],["point53","绝缘2区温度","℃"],["point54","绝缘3区温度","℃"],["point55","绝缘4区温度","℃"],["point56","绝缘5区温度","℃"],["point57","绝缘6区温度","℃"],["point58","绝缘7区温度","℃"],["point59","绝缘8区温度","℃"],["point60","绝缘9区温度","℃"],["point61","绝缘10区温度","℃"],["point62","绝缘11区温度","℃"],["point63","外屏挤出机转矩"],["point64","外屏熔融压力1"],["point65","外屏熔融温度","℃"],["point66","外屏1区温度","℃"],["point67","外屏2区温度","℃"],["point68","外屏3区温度","℃"],["point69","外屏4区温度","℃"],["point70","外屏5区温度","℃"],["point71","外屏6区温度","℃"],["point72","外屏7区温度","℃"],["point73","机头1区温度","℃"],["point74","机头2区温度","℃"],["point75","机头3区温度","℃"],["point76","机头4区温度","℃"],["point77","机头5区温度","℃"],["point78","交联管1区温度","℃"],["point79","交联管2区温度","℃"],["point80","交联管3区温度","℃"],["point81","交联管4区温度","℃"],["point82","交联管5区温度","℃"],["point83","交联管6区温度","℃"],["point84","交联管7区温度","℃"],["point85","管道氮气压力"],["point86","管道氮气消耗"],["point87","管道氮气消耗总量"],["point88","氮气清洁入口温度","℃"],["point89","氮气清洁出口温度","℃"],["point90","氮气清洁冷却水入口温度","℃"],["point91","压力回转仓压力"],["point92","电缆拉力"],["point93","产品冷却水入口温度","℃"],["point94","产品冷却水水位","m"],["point95","产品冷却水溢流1温度","℃"],["point96","产品冷却水溢流1水位"],["point97","产品冷却水溢流2温度","℃"],["point98","产品冷却水溢流2水位"],["point99","产品冷却水水泵1功率"],["point100","产品冷却水水泵2功率"]] },
-    { id:"d38", name:"6-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5d74b0b64680a33005c90e90",
+      fields:[["point01","实际线径"],["工单编号","工单编号"]] },
+    { id:"d37", name:"6-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5d74b0b64680a33005c90e90",
       fields:[["point01","旧91盘框绞牵引线速度"]] },
-    { id:"d39", name:"7-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5c588f37640fcb454e62c9ed",
+    { id:"d38", name:"7-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5c588f37640fcb454e62c9ed",
       fields:[["point01","新91盘框绞牵引线速度"],["Master_Permit_job_30B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_30B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_24B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_24B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_18B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_18B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_12B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_12B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_6B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_6B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"]] },
-    { id:"d40", name:"1-成缆机（3600 神马）", group:"绞线成缆", short:"绞线", model:"成缆机", entry:"5bc194524f9861cb51e64f7f",
+    { id:"d39", name:"1-成缆机（3600 神马）", group:"绞线成缆", short:"绞线", model:"成缆机", entry:"5bc194524f9861cb51e64f7f",
       fields:[["point01","线速度","m/min"],["point02","收线转速","RPM"],["point03","节距","mm"],["point04","绞合外径","mm"]] },
-    { id:"d41", name:"3150成缆智能电表", group:"智能电表", short:"电表", model:"电表", entry:"54b834c147d77ff0131d5b3b",
+    { id:"d40", name:"3150成缆智能电表", group:"智能电表", short:"电表", model:"电表", entry:"54b834c147d77ff0131d5b3b",
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
-    { id:"d42", name:"2-大拉机（三普）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"5f0bdb90b1bb2b5c807e8be8",
+    { id:"d41", name:"2-大拉机（三普）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"5f0bdb90b1bb2b5c807e8be8",
       fields:[["point01","字段1"],["point02","字段2"],["point03","字段3"],["point04","字段4"]] },
-    { id:"d43", name:"1-交联生产线（110KV麦拉菲尔）", group:"交联车间", short:"交联", model:"交联线", entry:"5f5c5c352e532511f4623cd6",
+    { id:"d42", name:"1-交联生产线（110KV麦拉菲尔）", group:"交联车间", short:"交联", model:"交联线", entry:"5f5c5c352e532511f4623cd6",
       fields:[["point01","1号挤出机H1温度Z5","℃"],["point02","1号挤出机H2温度Z6","℃"],["point03","1号挤出机H3温度Z7","℃"],["point04","1号挤出机H4温度Z8","℃"],["point05","1号挤出机Z1温度","℃"],["point06","1号挤出机Z2温度","℃"],["point07","1号挤出机Z3温度","℃"],["point08","1号挤出机Z4温度","℃"],["point09","2号挤出机H1温度Z8","℃"],["point10","2号挤出机H2温度Z9","℃"],["point11","2号挤出机H3温度Z10","℃"],["point12","2号挤出机Z1温度","℃"],["point13","2号挤出机Z2温度","℃"],["point14","2号挤出机Z3温度","℃"],["point15","2号挤出机Z4温度","℃"],["point16","2号挤出机Z5温度","℃"],["point17","2号挤出机Z6温度","℃"],["point18","2号挤出机Z7温度","℃"],["point19","机头温度H5","℃"],["point20","机头温度H6","℃"],["point21","3号挤出机H1温度Z5","℃"],["point22","3号挤出机H2温度Z6","℃"],["point23","3号挤出机H3温度Z7","℃"],["point24","3号挤出机H4温度Z8","℃"],["point25","3号挤出机Z1温度","℃"],["point26","3号挤出机Z2温度","℃"],["point27","3号挤出机Z3温度","℃"],["point28","3号挤出机Z4温度","℃"]] },
-    { id:"d44", name:"1-交联生产线（110KV麦拉菲尔）温度", group:"交联车间", short:"交联", model:"交联线", entry:"56601e9af44e0893c1013f5f",
-      fields:[["point01","硫化管道1温度","℃"],["point02","硫化管道2温度","℃"],["point03","硫化管道3温度","℃"],["point04","硫化管道4温度","℃"],["point05","硫化管道5温度","℃"],["point06","硫化管道6温度","℃"]] }
+    { id:"d43", name:"1-交联生产线（110KV麦拉菲尔）温度", group:"交联车间", short:"交联", model:"交联线", entry:"56601e9af44e0893c1013f5f",
+      fields:[["point01","硫化管道1温度","℃"],["point02","硫化管道2温度","℃"],["point03","硫化管道3温度","℃"],["point04","硫化管道4温度","℃"],["point05","硫化管道5温度","℃"],["point06","硫化管道6温度","℃"]] },
+    { id:"d44", name:"塑缆车间3-挤出机（80加50）", group:"塑缆车间", short:"塑缆", model:"挤出机", entry:"538bc7266005a04b574bc6a4",
+      fields:[["point01","牵引机线速度"],["point02","牵引机电机电流"],["point03","温区1 实际温度 P","V"],["point04","温区2 实际温度 P","V"],["point05","温区3 实际温度 P","V"],["point06","温区4 实际温度 P","V"],["point07","温区5 实际温度 P","V"],["point08","温区6 实际温度 P","V"],["point09","温区7 实际温度 P","V"],["point10","温区8 实际温度 P","V"],["point11","温区9 实际温度 P","V"],["point12","温区10 实际温度 P","V"],["point13","温区11 实际温度 P","V"],["point14","温区12 实际温度 P","V"],["point15","温区13 实际温度 P","V"],["point16","温区14 实际温度 P","V"],["point17","温区15 实际温度 P","V"],["point18","温区16 实际温度 P","V"],["point19","温区1 设定温度 S","V"],["point20","温区2 设定温度 S","V"],["point21","温区3 设定温度 S","V"],["point22","温区4 设定温度 S","V"],["point23","温区5 设定温度 S","V"],["point24","温区6 设定温度 S","V"],["point25","温区7 设定温度 S","V"],["point26","温区8 设定温度 S","V"],["point27","温区9 设定温度 S","V"],["point28","温区10 设定温度 S","V"],["point29","温区11 设定温度 S","V"],["point30","温区12 设定温度 S","V"],["point31","温区13 设定温度 S","V"],["point32","温区14 设定温度 S","V"],["point33","温区15 设定温度 S","V"],["point34","温区16 设定温度 S","V"],["point35","80挤出机螺杆转速"],["point36","80挤出机电机电流"],["point37","80挤出机机头压力"],["point38","温区1 实际温度 P","V"],["point39","温区2 实际温度 P","V"],["point40","温区3 实际温度 P","V"],["point41","温区4 实际温度 P","V"],["point42","温区5 实际温度 P","V"],["point43","温区6 实际温度 P","V"],["point44","温区7 实际温度 P","V"],["point45","温区8 实际温度 P","V"],["point46","温区9 实际温度 P","V"],["point47","温区10 实际温度 P","V"],["point48","温区11 实际温度 P","V"],["point49","温区12 实际温度 P","V"],["point50","温区13 实际温度 P","V"],["point51","温区14 实际温度 P","V"],["point52","温区15 实际温度 P","V"],["point53","温区16 实际温度 P","V"],["point54","温区1 设定温度 S","V"],["point55","温区2 设定温度 S","V"],["point56","温区3 设定温度 S","V"],["point57","温区4 设定温度 S","V"],["point58","温区5 设定温度 S","V"],["point59","温区6 设定温度 S","V"],["point60","温区7 设定温度 S","V"],["point61","温区8 设定温度 S","V"],["point62","温区9 设定温度 S","V"],["point63","温区10 设定温度 S","V"],["point64","温区11 设定温度 S","V"],["point65","温区12 设定温度 S","V"],["point66","温区13 设定温度 S","V"],["point67","温区14 设定温度 S","V"],["point68","温区15 设定温度 S","V"],["point69","温区16 设定温度 S","V"],["point70","50挤出机螺杆转速"],["point71","50挤出机电机电流"],["point72","50挤出机机头压力"]] },
+    { id:"d45", name:"1-管绞机（1加6合宁）", group:"绞线成缆", short:"绞线", model:"管绞机", entry:"54682225269dc0fb8c6b0394",
+      fields:[["point01","长度"],["point02","总长度"],["point03","速度"]] },
+    { id:"d46", name:"5-框绞机（84盘合宁）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5d44800f26a957cb605eff3f",
+      fields:[["point01","自定义字段"]] },
+    { id:"d47", name:"8-挤出机（90加25普瑞斯）", group:"交联车间", short:"交联", model:"挤出机", entry:"537ade51ba892ac3f7e16e82",
+      fields:[["QYSD","牵引速度"],["QYDL","牵引电流"],["ZJDL","主机电流"],["ZJZS","主机转速"],["WD1","温度1","℃"],["WD2","温度2","℃"],["WD3","温度3","℃"],["WD4","温度4","℃"],["WD5","温度5","℃"],["WD6","温度6","℃"],["WD7","温度7","℃"],["WD8","温度8","℃"],["WD9","温度9","℃"],["XSD","线速度"],["JMCD","计米长度"],["SCWJ","实测外径"]] },
+    { id:"d48", name:"超高压车间智能电表-灯", group:"超高压车间", short:"超高压", model:"电表", entry:"531b3b138c87e9bc9cce7fc2",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d49", name:"超高压车间智能电表-外车", group:"超高压车间", short:"超高压", model:"电表", entry:"5b65d394a8a22d73eb4ecf7e",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d50", name:"超高压车间智能电表-风机", group:"超高压车间", short:"超高压", model:"电表", entry:"5bbe63ee43917fbacde67de1",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d51", name:"超高压车间智能电表-AGV充电桩", group:"超高压车间", short:"超高压", model:"电表", entry:"565218b9248b0fc47983830a",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d52", name:"超高压车间智能电表-配电室照明箱ALPD2", group:"超高压车间", short:"超高压", model:"电表", entry:"5caeacef31e5c7a1fb047d83",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d53", name:"超高压车间智能电表-双头大拉机", group:"超高压车间", short:"超高压", model:"电表", entry:"5f08669aac688c761ce66318",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d54", name:"超高压车间智能电表-皂化池", group:"超高压车间", short:"超高压", model:"电表", entry:"5fb46d5984ad3979f489a9dc",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d55", name:"超高压车间智能电表-2PDS2总线", group:"超高压车间", short:"超高压", model:"电表", entry:"5b37367bf10135840a843863",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d56", name:"超高压车间智能电表-北行车", group:"超高压车间", short:"超高压", model:"电表", entry:"50fd9ccf86cd04281f725bb7",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d57", name:"超高压车间智能电表-中行车", group:"超高压车间", short:"超高压", model:"电表", entry:"5370ef1c6b8296ba1ff41af7",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d58", name:"超高压车间智能电表-南行车", group:"超高压车间", short:"超高压", model:"电表", entry:"556a5321d922e1dd997e4f70",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d59", name:"超高压车间智能电表-现有200加120挤出机", group:"超高压车间", short:"超高压", model:"电表", entry:"531d1486d96eb0ba3079ff16",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d60", name:"超高压车间智能电表-包装区加大AGV充电电源", group:"超高压车间", short:"超高压", model:"电表", entry:"54c7ff8f62d9f19259c68838",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d61", name:"超高压车间智能电表-3号220kv VCV收线加空压机加轨道车加联控大厅", group:"超高压车间", short:"超高压", model:"电表", entry:"5ca89880835370711ed7e0af",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d62", name:"超高压车间智能电表-老氩弧焊和绕包线", group:"超高压车间", short:"超高压", model:"电表", entry:"5faeb192878da21c31a92832",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d63", name:"超高压车间智能电表-老91盘绞机", group:"超高压车间", short:"超高压", model:"电表", entry:"5724eaaf9dde7d1249d6dfb1",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d64", name:"超高压车间智能电表-现有3600成缆机", group:"超高压车间", short:"超高压", model:"电表", entry:"52d6720692483c41f4f9b212",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d65", name:"超高压车间智能电表-新增91盘绞机", group:"超高压车间", short:"超高压", model:"电表", entry:"590e82d39fcacb90e9fd0bb8",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d66", name:"超高压车间智能电表-现有搬迁氩弧焊机加小AGV充电加龙门吊", group:"超高压车间", short:"超高压", model:"电表", entry:"594199b04552675ec38050f7",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d67", name:"超高压车间智能电表-2PDS1总线", group:"超高压车间", short:"超高压", model:"电表", entry:"5e4cf6498be8ef979135df5d",
+      fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
+    { id:"d68", name:"1-立塔生产线（麦拉菲尔）", group:"超高压车间", short:"超高压", model:"立塔线", entry:"51328492624cb443d94d3fb9",
+      fields:[["point01","VCV内屏蔽温度Ex1 Z1","℃"],["point02","VCV内屏蔽温度Ex1 Z2","℃"],["point03","VCV内屏蔽温度Ex1 Z3","℃"],["point04","VCV内屏蔽温度Ex1 Z4","℃"],["point05","VCV内屏蔽温度Ex1 H1","℃"],["point06","VCV内屏蔽温度Ex1 H2","℃"],["point07","VCV内屏蔽温度Ex1 H3","℃"],["point08","VCV内屏蔽温度Ex1 H4","℃"],["point09","VCV绝缘温度Ex2 Z1","℃"],["point10","VCV绝缘温度Ex2 Z2","℃"],["point11","VCV绝缘温度Ex2 Z3","℃"],["point12","VCV绝缘温度Ex2 Z4","℃"],["point13","VCV绝缘温度Ex2 Z5","℃"],["point14","VCV绝缘温度Ex2 Z6","℃"],["point15","VCV绝缘温度Ex2 H1","℃"],["point16","VCV绝缘温度Ex2 H2","℃"],["point17","VCV绝缘温度Ex2 H3","℃"],["point18","VCV绝缘温度Ex2 H5","℃"],["point19","VCV绝缘温度Ex2 H6","℃"],["point20","VCV外屏蔽温度Ex3 Z1","℃"],["point21","VCV外屏蔽温度Ex3 Z2","℃"],["point22","VCV外屏蔽温度Ex3 Z3","℃"],["point23","VCV外屏蔽温度Ex3 Z4","℃"],["point24","VCV外屏蔽温度Ex3 H1","℃"],["point25","VCV外屏蔽温度Ex3 H2","℃"],["point26","VCV外屏蔽温度Ex3 H3","℃"],["point27","VCV外屏蔽温度Ex3 H4","℃"],["point28","VCV氮气压力","bar"],["point29","VCV硫化管温度 Z1","℃"],["point30","VCV硫化管温度 Z2","℃"],["point31","VCV硫化管温度 Z3","℃"],["point32","VCV硫化管温度 Z4","℃"],["point33","VCV硫化管温度 Z5","℃"],["point34","VCV线速度","m/min"],["point35","VCV总生产计米（Total Production）"],["point36","VCV外屏蔽Y轴左实际值"],["point37","VCV外屏蔽X轴左实际值"],["point38","VCV外屏蔽Y轴右实际值"],["point39","VCV外屏蔽X轴右实际值"],["point40","VCV绝缘Y轴左实际值"],["point41","VCV绝缘X轴左实际值"],["point42","VCV绝缘Y轴右实际值"],["point43","VCV绝缘X轴右实际值"],["point44","VCV内屏蔽Y轴左实际值"],["point45","VCV内屏蔽X轴左实际值"],["point46","VCV内屏蔽Y轴右实际值"],["point47","VCV内屏蔽X轴右实际值"],["point48","VCV导体直径"],["point49","VCV导体椭圆度"],["point50","VCV线缆热直径"],["point51","VCV线缆椭圆度"],["point52","VCV扫描器1油温"],["point53","VCV扫描器2油温"],["point54","VCV外屏蔽层平均厚度"],["point55","VCV外屏蔽层偏心值"],["point56","VCV外屏蔽层偏心角度"],["point57","VCV绝缘层平均厚度"],["point58","VCV绝缘层偏心值"],["point59","VCV绝缘层偏心角度"],["point60","VCV内屏蔽层平均厚度"],["point61","VCV内屏蔽层偏心值"],["point62","VCV内屏蔽层偏心角度"],["point63","CCV内屏蔽温度Ex1 Z1","℃"],["point64","CCV内屏蔽温度Ex1 Z2","℃"],["point65","CCV内屏蔽温度Ex1 Z3","℃"],["point66","CCV内屏蔽温度Ex1 Z4","℃"],["point67","CCV内屏蔽温度Ex1 Z5","℃"],["point68","CCV内屏蔽温度Ex1 Z6","℃"],["point69","CCV内屏蔽温度Ex1 Z7","℃"],["point70","CCV内屏蔽温度Ex1 Z8","℃"],["point71","CCV绝缘温度Ex2 Z1","℃"],["point72","CCV绝缘温度Ex2 Z2","℃"],["point73","CCV绝缘温度Ex2 Z3","℃"],["point74","CCV绝缘温度Ex2 Z4","℃"],["point75","CCV绝缘温度Ex2 Z5","℃"],["point76","CCV绝缘温度Ex2 Z6","℃"],["point77","CCV绝缘温度Ex2 Z7","℃"],["point78","CCV绝缘温度Ex2 Z8","℃"],["point79","CCV绝缘温度Ex2 Z9","℃"],["point80","CCV绝缘温度Ex2 H1","℃"],["point81","CCV绝缘温度Ex2 H2","℃"],["point82","CCV外屏蔽温度Ex3 Z1","℃"],["point83","CCV外屏蔽温度Ex3 Z2","℃"],["point84","CCV外屏蔽温度Ex3 Z3","℃"],["point85","CCV外屏蔽温度Ex3 Z4","℃"],["point86","CCV外屏蔽温度Ex3 Z5","℃"],["point87","CCV外屏蔽温度Ex3 Z6","℃"],["point88","CCV外屏蔽温度Ex3 Z7","℃"],["point89","CCV外屏蔽温度Ex3 Z8","℃"],["point90","CCV氮气压力","bar"],["point91","CCV硫化管温度 Z1","℃"],["point92","CCV硫化管温度 Z2","℃"],["point93","CCV硫化管温度 Z3","℃"],["point94","CCV硫化管温度 Z4","℃"],["point95","CCV硫化管温度 Z5","℃"],["point96","CCV硫化管温度 Z6","℃"],["point97","CCV硫化管温度 Z7","℃"],["point98","CCV线速度","m/min"],["point99","CCV生产计米（Prod.Length)"]] },
+    { id:"d69", name:"2-立塔生产线（特乐斯特）", group:"超高压车间", short:"超高压", model:"立塔线", entry:"5bb57147451ef491f9ef605e",
+      fields:[["point01","生产线速度"],["point02","内屏挤出机转速"],["point03","绝缘挤出机转速"],["point04","外屏挤出机转速"],["point05","放线架1速度"],["point06","放线架1转矩"],["point07","放线架2速度"],["point08","放线架2转矩"],["point42","内屏1区温度","℃"],["point43","内屏2区温度","℃"],["point44","内屏3区温度","℃"],["point45","内屏4区温度","℃"],["point46","内屏5区温度","℃"],["point47","内屏6区温度","℃"],["point48","内屏7区温度","℃"],["point49","绝缘挤出机转矩"],["point50","绝缘熔融压力1"],["point51","绝缘熔融温度","℃"],["point52","绝缘1区温度","℃"],["point53","绝缘2区温度","℃"],["point54","绝缘3区温度","℃"],["point55","绝缘4区温度","℃"],["point56","绝缘5区温度","℃"],["point57","绝缘6区温度","℃"],["point58","绝缘7区温度","℃"],["point59","绝缘8区温度","℃"],["point60","绝缘9区温度","℃"],["point61","绝缘10区温度","℃"],["point62","绝缘11区温度","℃"],["point63","外屏挤出机转矩"],["point64","外屏熔融压力1"],["point65","外屏熔融温度","℃"],["point66","外屏1区温度","℃"],["point67","外屏2区温度","℃"],["point68","外屏3区温度","℃"],["point69","外屏4区温度","℃"],["point70","外屏5区温度","℃"],["point71","外屏6区温度","℃"],["point72","外屏7区温度","℃"],["point73","机头1区温度","℃"],["point74","机头2区温度","℃"],["point75","机头3区温度","℃"],["point76","机头4区温度","℃"],["point77","机头5区温度","℃"],["point78","交联管1区温度","℃"],["point79","交联管2区温度","℃"],["point80","交联管3区温度","℃"],["point81","交联管4区温度","℃"],["point82","交联管5区温度","℃"],["point83","交联管6区温度","℃"],["point84","交联管7区温度","℃"],["point85","管道氮气压力"],["point86","管道氮气消耗"],["point87","管道氮气消耗总量"],["point88","氮气清洁入口温度","℃"],["point89","氮气清洁出口温度","℃"],["point90","氮气清洁冷却水入口温度","℃"],["point91","压力回转仓压力"],["point92","电缆拉力"],["point93","产品冷却水入口温度","℃"],["point94","产品冷却水水位","m"],["point95","产品冷却水溢流1温度","℃"],["point96","产品冷却水溢流1水位"],["point97","产品冷却水溢流2温度","℃"],["point98","产品冷却水溢流2水位"],["point99","产品冷却水水泵1功率"],["point100","产品冷却水水泵2功率"],["point101","过渡段处冷却水温度","℃"],["point121","收线架1转速"],["point122","收线架1转矩"],["point123","收线架2转速"],["point124","收线架2转矩"],["point125","导体直径"],["point126","导体直径_X轴"],["point127","导体直径_Y轴"],["point128","电缆热外径"],["point129","电缆热外径_X轴"],["point130","电缆热外径_Y轴"],["point131","电缆热外径偏差"],["point132","电缆冷外径"],["point133","电缆冷外径_X轴"],["point134","电缆冷外径_Y轴"],["point135","电缆冷外径偏差"],["point136","内屏厚度"],["point137","内屏最小厚度"],["point138","内屏最大厚度"],["point139","内屏厚度_X轴"],["point140","内屏厚度_Y轴"],["point141","内屏偏心值"],["point142","内屏同心度"],["point143","内屏偏心角度"],["point144","内屏厚度偏差"],["point145","内屏厚度_X轴_左"],["point146","内屏厚度_X轴_右"],["point147","内屏厚度_Y轴_左"],["point148","内屏厚度_Y轴_右"],["point149","绝缘厚度"],["point150","绝缘最小厚度"],["point151","绝缘最大厚度"],["point152","绝缘厚度_X轴"],["point153","绝缘厚度_Y轴"],["point154","绝缘偏心值"],["point155","绝缘同心度"],["point156","绝缘偏心角度"],["point157","绝缘厚度偏差"],["point158","绝缘厚度_X轴_左"],["point159","绝缘厚度_X轴_右"],["point160","绝缘厚度_Y轴_左"],["point161","绝缘厚度_Y轴_右"],["point162","外屏厚度"],["point163","外屏最小厚度"],["point164","外屏最大厚度"],["point165","外屏厚度_X轴"],["point166","外屏厚度_Y轴"],["point167","外屏偏心值"],["point168","外屏同心度"],["point169","外屏偏心角度"],["point170","外屏厚度偏差"],["point171","外屏厚度_X轴_左"],["point172","外屏厚度_X轴_右"],["point173","外屏厚度_Y轴_左"],["point174","外屏厚度_Y轴_右"],["point175","总体厚度"],["point176","总体厚度_X轴"],["point177","总体厚度_Y轴"],["point178","总体偏心值"],["point179","总体同心度"],["point180","总体偏心角度"],["point181","总体厚度偏差"],["point182","总体厚度_X轴_左"],["point183","总体厚度_X轴_右"],["point184","总体厚度_Y轴_左"],["point185","总体厚度_Y轴_右"],["point191","电缆型号"],["point192","材料处理干燥温度","℃"],["point193","材料处理负载"],["point194","内屏干燥温度","℃"],["point195","外屏干燥温度","℃"],["point196","放线计米长度"],["point197","收线计米长度"],["point198","产品计米长度"],["point199","辅助计米长度"]] }
   ];
 
   const TEMPLATES = {};
@@ -890,7 +940,7 @@
           key: f[0],
           label: f[1],
           unit: f[2] || "",
-          type: /状态|故障|报警|模式|开关|极性|点动|启动|停止|按钮|使能/.test(f[1]) ? "text" : "number"
+          type: /状态|故障|报警|模式|开关|极性|点动|启动|停止|按钮|使能|编号/.test(f[1]) ? "text" : "number"
         };
       })
     };
@@ -909,10 +959,11 @@
   /* 该接口实测 limit>=19 直接返回 400，取 15 留安全余量 */
   const SAMPLE_SIZE = 15;
   const REFRESH_SEC = 60;
+  const CLOCK_SKEW = 10 * 60 * 1000;   // 上报时间超前 10 分钟以上视为设备时钟异常
   const ONLINE_WINDOW = 40 * 60 * 1000;
 
   const state = {
-    activeId: (DEVICES.find(function (d) { return d.id === "d03"; }) || DEVICES[0]).id,
+    activeId: (DEVICES.find(function (d) { return d.id === "d15"; }) || DEVICES[0]).id,
     keyword: "",
     filter: "all",
     series: new Map(),
@@ -1068,7 +1119,7 @@
     };
 
     var list = chartFields(device, records).slice();
-    if (device.group === "智能电表") {
+    if (device.model === "电表") {
       /* 电表看能耗，优先合相功率与电能，而不是三相电压 */
       var rank = { "合相功率": 0, "总有功电能": 1, "A相电流": 2, "A相电压": 3, "合相无功功率": 4, "总无功电能": 5 };
       list.sort(function (a, b) {
@@ -1124,7 +1175,10 @@
     var tpl = TEMPLATES[device.template];
     var t = parseTime(record ? record[tpl.timeKey] : null);
     if (!t) return { text: "离线", cls: "off" };
-    return Date.now() - t.getTime() <= ONLINE_WINDOW
+    // 采集端时钟跑在前面的，时间差不可能是负数，直接判定异常而不是“在线”
+    if (t.getTime() - Date.now() > CLOCK_SKEW) return { text: "时钟异常", cls: "err" };
+    var t2 = t.getTime() > Date.now() ? Date.now() : t.getTime();
+    return Date.now() - t2 <= ONLINE_WINDOW
       ? { text: "在线", cls: "on" }
       : { text: "离线", cls: "off" };
   }
@@ -1163,9 +1217,12 @@
       var json = null;
       try { json = text ? JSON.parse(text) : null; } catch (e) { json = null; }
 
-      if (!res.ok) {
-        var code = json && json.code;
-        var err = new Error(code === 4004 ? "请求频率超限" : "HTTP " + res.status);
+      var code = json ? json.code : undefined;
+      var bizBad = code !== undefined && code !== null && code !== 0 && code !== "0" &&
+        code !== 200 && code !== "200";
+      if (!res.ok || bizBad) {
+        var err = new Error(code === 4004 ? "请求频率超限"
+          : "HTTP " + res.status + (code !== undefined ? " / code " + code : ""));
         err.rateLimited = code === 4004 || res.status === 429;
         err.authFailed = code === 40012 || res.status === 401 || res.status === 403;
         throw err;
@@ -1324,7 +1381,7 @@
     els.heroStatusText.textContent = st.text;
     els.heroStatus.className = "pill" + (st.cls === "on" ? "" : st.cls === "wait" ? " wait" : " off");
     var t = rec ? parseTime(rec[tpl.timeKey]) : null;
-    els.heroTime.textContent = t ? fmtDate(t) : "--";
+    els.heroTime.textContent = t ? fmtDate(t) + (t.getTime() - Date.now() > CLOCK_SKEW ? " 超前" : "") : "--";
     els.heroCount.textContent = activeRecords().length || "--";
     els.heroFields.textContent = tpl.fields.length;
 
@@ -1615,6 +1672,13 @@
     var mn = Math.min.apply(null, vals);
     var mx = Math.max.apply(null, vals);
     if (mx === mn) { var delta = Math.max(Math.abs(mx) * 0.08, 1); mn -= delta; mx += delta; }
+    /* 最小量程取量级的 0.2%：既不把 0.2℃ 的抖动画成剧烈波动，也不留半屏空白 */
+    var _floor = Math.max(Math.abs(mx), Math.abs(mn)) * 0.002;
+    if (mx - mn < _floor) {
+      var _mid = (mx + mn) / 2;
+      mn = _mid - _floor / 2;
+      mx = _mid + _floor / 2;
+    }
 
     // 取整齐的刻度步长
     var rawStep = (mx - mn) / 4;
@@ -1865,6 +1929,19 @@
       }
     } catch (err) {
       if (token !== loadingToken) return;
+      var _cached = state.series.get(d.id);
+      if (err && err.empty && _cached && _cached.records && _cached.records.length) {
+        /* 这次没取到（限流或采集端暂停），保留上一次的曲线，别把画面清空 */
+        state.status.set(d.id, { text: "无新数据", cls: "off" });
+        els.mask.classList.remove("show");
+        renderHero(false);
+        renderStats();
+        renderTicker();
+        if (opts.toast !== false) {
+          toast("warn", d.name + " 暂无新数据", "已展示最近一次采样，采集端恢复后自动刷新");
+        }
+        return;
+      }
       state.status.set(d.id, err && err.empty ? { text: "无数据", cls: "off" } : { text: "离线", cls: "err" });
       state.chartProgress = 1;
       state.chartKey = chartFields(d, [])[0].key;
