@@ -1402,7 +1402,7 @@
     };
 
     var list = chartFields(device, records).slice();
-    if (device.model === "电表") {
+    if (device.model === "能源") {
       /* 电表看能耗，优先合相功率与电能，而不是三相电压 */
       var rank = { "合相功率": 0, "总有功电能": 1, "A相电流": 2, "A相电压": 3, "合相无功功率": 4, "总无功电能": 5 };
       list.sort(function (a, b) {
