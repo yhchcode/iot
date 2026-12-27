@@ -245,6 +245,24 @@
   .dev-list::-webkit-scrollbar-thumb{background:rgba(34,230,255,.32);border-radius:9px;}
   .dev-list::-webkit-scrollbar-track{background:transparent;}
 
+  /* 按车间分组：组头吸顶，样式对百数“数采模块”左侧目录 */
+  .dev-group{flex:none;display:flex;flex-direction:column;gap:7px;}
+  .dev-group-head{
+    position:sticky;top:-2px;z-index:3;
+    display:flex;align-items:center;gap:7px;padding:6px 2px 5px;
+    background:linear-gradient(180deg, rgba(5,15,28,.98) 66%, rgba(5,15,28,.86) 86%, rgba(5,15,28,0));
+    color:#a9dcff;font-size:11.5px;font-weight:600;letter-spacing:.1em;line-height:1.2;
+  }
+  .dev-group-head .gi{
+    flex:none;width:13px;height:9px;border-radius:1px;position:relative;
+    background:linear-gradient(180deg,#66d4ff,#1f8acd);box-shadow:0 0 9px rgba(34,230,255,.45);
+  }
+  .dev-group-head .gi::before{
+    content:"";position:absolute;left:0;top:-3px;width:6px;height:4px;border-radius:1px 1px 0 0;background:#66d4ff;
+  }
+  .dev-group-head .gl{flex:1;height:1px;background:linear-gradient(90deg,rgba(60,150,210,.34),transparent);}
+  .dev-group-head em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:500;color:#5f8bab;letter-spacing:.04em;white-space:nowrap;}
+
   .dev{
     position:relative;overflow:hidden;flex:none;
     display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;
@@ -619,7 +637,7 @@
   /* ================= 设备预警（红色 WARNING） ================= */
   .warn-banner{
     flex:none;position:relative;overflow:hidden;z-index:3;
-    display:flex;align-items:center;gap:12px;flex-wrap:nowrap;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:4px;
     min-height:clamp(38px,4.4vh,56px);
     padding:6px clamp(10px,1.1vw,18px);
     border:1px solid rgba(255,92,122,.8);
@@ -656,9 +674,9 @@
     border-left:1px solid rgba(255,146,164,.45);padding-left:10px;max-width:34vw;
     overflow:hidden;text-overflow:ellipsis;
   }
-  .wb-items{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;}
+  .wb-items{order:3;flex:1 1 100%;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow:hidden;}
   .wb-item{
-    flex:none;max-width:min(360px,34vw);height:clamp(24px,3vh,32px);
+    flex:0 1 auto;min-width:0;max-width:min(360px,34vw);height:clamp(24px,3vh,32px);
     display:inline-flex;align-items:center;gap:6px;padding:0 8px;
     border:1px solid rgba(255,160,80,.5);background:rgba(46,22,8,.55);
     color:#ffe6d4;font-family:var(--sans);font-size:clamp(10.5px,1.1vmin,13px);letter-spacing:.02em;
@@ -672,8 +690,14 @@
   .wb-item.sev{border-color:rgba(255,110,134,.8);background:rgba(112,12,30,.68);color:#ffe1e7;}
   .wb-item.sev i{background:#ff4c68;color:#fff;animation:blink 1.05s ease-in-out infinite;}
   .wb-item:hover{border-color:#ffb0be;background:rgba(150,22,44,.8);}
+  .wb-txt{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .wb-go{
+    flex:none;margin-left:2px;padding:1px 4px;border-radius:2px;line-height:1.15;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;
+    color:#ffe0e6;border:1px solid rgba(255,170,190,.55);background:rgba(255,92,122,.2);
+  }
   .wb-more{flex:none;font-family:var(--mono);font-size:10.5px;color:#ffb6c3;white-space:nowrap;}
-  .wb-meta{flex:none;font-family:var(--mono);font-size:10px;color:#ffb0bd;letter-spacing:.04em;white-space:nowrap;}
+  .wb-meta{order:2;flex:none;font-family:var(--mono);font-size:10px;color:#ffb0bd;letter-spacing:.04em;white-space:nowrap;}
 
   .warn-pill{
     flex:none;margin-left:clamp(10px,1.6vw,26px);position:relative;z-index:3;
@@ -731,6 +755,14 @@
   }
   .m-warn-tag.sev{background:#ff4c68;color:#fff;animation:blink 1.05s ease-in-out infinite;}
   .m-warn-tag + .m-idx{margin-left:5px;}
+  .m-go{
+    flex:none;margin-left:3px;height:15px;padding:0 4px;display:inline-flex;align-items:center;cursor:pointer;
+    font-family:var(--mono);font-size:8px;letter-spacing:.02em;color:#ffe0e6;
+    border:1px solid rgba(255,150,170,.55);background:rgba(255,92,122,.16);border-radius:2px;
+  }
+  .m-go:hover{background:rgba(255,92,122,.4);border-color:#ffb6c4;}
+  .m-go + .m-idx{margin-left:5px;}
+  .metric.warn .m-idx,.metric.sev .m-idx{display:none;}
 
   .dev-warn{
     display:none;flex:none;height:15px;align-items:center;padding:0 4px;
@@ -764,6 +796,10 @@
   .warn-vignette.show{opacity:1;animation:vigPulse 1.6s ease-in-out infinite;}
   @keyframes vigPulse{0%,100%{opacity:.5;}50%{opacity:.95;}}
 
+  @media (min-width:1800px){
+    .wb-items{order:0;flex:1 1 240px;flex-wrap:wrap;gap:4px 6px;}
+    .wb-meta{order:0;}
+  }
   @media (max-width:1700px){
     .warn-pill{padding:0 8px;font-size:10px;letter-spacing:.06em;margin-left:8px;}
   }
@@ -955,7 +991,7 @@
      每条字段 [接口字段, 显示名, 单位]，标签内的单位已拆到第三项 */
   const DEVICE_DEFS = [
     { id:"d01", name:"塑缆车间1号铠装机", group:"塑缆车间", short:"塑缆", model:"铠装机", entry:"5ed01edc3738a2e2ac6a2e19",
-      fields:[["test_1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["8","绕包1转速","m/min"],["9","绕包2转速","m/min"],["10","绕包3转速","m/min"],["11","绕包1变频故障"],["12","绕包2变频故障"],["13","绕包3变频故障"],["7","绕包3节距"]] },
+      fields:[["test_1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["7","绕包1转速","m/min"],["8","绕包2转速","m/min"],["9","绕包3转速","m/min"],["10","绕包1变频故障"],["11","绕包2变频故障"],["12","绕包3变频故障"],["13","牵引变频故障"]] },
     { id:"d02", name:"塑缆车间2号铠装机", group:"塑缆车间", short:"塑缆", model:"铠装机", entry:"54caa20b2e5fe75e7bf7f7e1",
       fields:[["1","设定生产长度"],["2","实际生产长度"],["3","线速度","m/min"],["4","设置线速度","m/min"],["5","绕包1节距"],["6","绕包2节距"],["7","绕包3节距"],["8","绕包1转速","m/min"],["9","绕包2转速","m/min"],["10","绕包3转速","m/min"],["11","绕包1变频故障"],["12","绕包2变频故障"],["13","绕包3变频故障"],["14","牵引变频故障"]] },
     { id:"d03", name:"塑缆车间1号挤出机", group:"塑缆车间", short:"塑缆", model:"挤出机", entry:"50cc5734853b26f52ef9e9c6",
@@ -980,15 +1016,15 @@
       fields:[["b1","线速度"],["b2","计米"],["b3","主机电流显示"],["b4","螺杆转速显示"],["b5","主机设定值","%"],["b6","辅牵电流显示"],["b7","辅牵转速显示"],["b8","主牵电流显示"],["b9","主牵转速显示"],["b10","牵引设定值","%"],["b11","张力设定值","%"],["b12","高速设定值","%"],["b13","低速设定值","%"]] },
     { id:"d13", name:"2-挤出机（150普瑞斯）", group:"交联车间", short:"交联", model:"挤出机", entry:"524fb5fb5de39fa3bef8abf9",
       fields:[["point01","线速度"],["point02","计米"],["point03","主机电流显示"],["point04","螺杆转速显示"],["point05","主机设定值","%"],["point06","辅牵电流显示"],["point07","辅牵转速显示"],["point08","主牵电流显示"],["point09","主牵转速显示"],["point10","牵引设定值","%"],["point11","张力设定值","%"],["point12","高速设定值","%"],["point13","低速设定值","%"]] },
-    { id:"d14", name:"1-大拉机（永雄）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"576e719d6711c9886f9064ba",
+    { id:"d14", name:"1-大拉机（永雄）", group:"裸线车间", short:"裸线", model:"大拉机", entry:"576e719d6711c9886f9064ba",
       fields:[["b1","运行速度","m/min"],["b2","润滑油温"],["b3","拉丝液温"],["b4","退火水温"],["b5","退火电压"],["b6","同步系数"],["b7","出线线径"],["b8","退火电流"]] },
     { id:"d15", name:"2-交联生产线（35KV白城天奇）", group:"交联车间", short:"交联", model:"交联线", entry:"55f97fe408a79f995a799afd",
       fields:[["point01","硫化管1区实际温度","℃"],["point02","硫化管2区实际温度","℃"],["point03","硫化管3区实际温度","℃"],["point04","硫化管4区实际温度","℃"],["point05","硫化管5区实际温度","℃"],["point06","硫化管6区实际温度","℃"],["point07","硫化管7区实际温度","℃"],["point08","挤塑机65_1区温度（内屏）","℃"],["point09","挤塑机65_2区温度（内屏）","℃"],["point10","挤塑机65_3区温度（内屏）","℃"],["point11","挤塑机65_4区温度（内屏）","℃"],["point12","挤塑机65_5区温度（内屏）","℃"],["point13","挤塑机65_6区温度（内屏）","℃"],["point14","挤塑机65_7区温度（内屏）","℃"],["point15","挤塑机150_1区温度（绝缘）","℃"],["point16","挤塑机150_2区温度（绝缘）","℃"],["point17","挤塑机150_3区温度（绝缘）","℃"],["point18","挤塑机150_4区温度（绝缘）","℃"],["point19","挤塑机150_5区温度（绝缘）","℃"],["point20","挤塑机150_6区温度（绝缘）","℃"],["point21","挤塑机150_7区温度（绝缘）","℃"],["point22","挤塑机150_8区温度（绝缘）","℃"],["point23","挤塑机150_9区温度（绝缘）","℃"],["point24","挤塑机150_10区温度（绝缘）","℃"],["point25","挤塑机90_1区温度（外屏）","℃"],["point26","挤塑机90_2区温度（外屏）","℃"],["point27","挤塑机90_3区温度（外屏）","℃"],["point28","挤塑机90_4区温度（外屏）","℃"],["point29","挤塑机90_5区温度（外屏）","℃"],["point30","挤塑机90_6区温度（外屏）","℃"],["point31","挤塑机90_7区温度（外屏）","℃"],["point32","线速度"],["point33","氮气压力"]] },
     { id:"d16", name:"2-铜带屏蔽机（600神马）", group:"交联车间", short:"交联", model:"屏蔽机", entry:"59906f0f6abaff6c246cd390",
       fields:[["b1","线速度"],["b2","计米长度"],["b3","节距"],["b4","张力"]] },
-    { id:"d17", name:"2-管绞机（16合宁）", group:"绞线成缆", short:"绞线", model:"管绞机", entry:"52812a4951c7663d29ef5e85",
+    { id:"d17", name:"2-管绞机（16合宁）", group:"裸线车间", short:"裸线", model:"管绞机", entry:"52812a4951c7663d29ef5e85",
       fields:[["point01","长度"],["point02","总长度"],["point03","速度"]] },
-    { id:"d18", name:"4-框绞机（60盘昂倍兹）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"580787710b23e63252bb99e8",
+    { id:"d18", name:"4-框绞机（60盘昂倍兹）", group:"裸线车间", short:"裸线", model:"框绞机", entry:"580787710b23e63252bb99e8",
       fields:[["point01","当前最大线速度"],["point02","当前线速度"],["point03","计米长度"],["point04","长度设定"],["point05","18盘设定节距"],["point06","12盘设定节距"],["point07","6盘设定节距"],["point08","24盘设定节距"],["point09","18盘绞笼转速"],["point10","12盘绞笼转速"],["point11","6盘绞笼转速"],["point12","24盘绞笼转速"]] },
     { id:"d19", name:"水泵智能电表", group:"智能电表", short:"电表", model:"电表", entry:"54bf971be2b245cb161f0753",
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
@@ -1020,21 +1056,21 @@
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
     { id:"d33", name:"新交联35kV智能电表", group:"智能电表", short:"电表", model:"电表", entry:"5876bfc6ca78ae63c2f4445f",
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
-    { id:"d34", name:"3-大拉机（永雄）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"5dab7c5acd90d942ecb4f1fd",
+    { id:"d34", name:"3-大拉机（永雄）", group:"高压车间", short:"高压", model:"大拉机", entry:"5dab7c5acd90d942ecb4f1fd",
       fields:[["point01","预设速度"],["point02","运行速度"],["point03","出线线径"],["point04","#1预设长度"],["point05","#2预设长度"],["point06","#1计米器长度"],["point07","#2计米器长度"],["point08","#1重量"],["point09","#2重量"],["point10","润滑油温"],["point11","拉丝液温"],["point12","退火水温"]] },
-    { id:"d35", name:"3-大拉机（永雄）1号线径仪", group:"拉丝车间", short:"拉丝", model:"线径仪", entry:"52652d0e619b7893cb45f516",
+    { id:"d35", name:"3-大拉机（永雄）1号线径仪", group:"高压车间", short:"高压", model:"线径仪", entry:"52652d0e619b7893cb45f516",
       fields:[["point01","实际线径"],["point02","按钮1"],["point03","按钮2"],["point04","按钮3"],["point05","按钮4"]] },
-    { id:"d36", name:"3-大拉机（永雄）2号线径仪", group:"拉丝车间", short:"拉丝", model:"线径仪", entry:"57db6dd053789f5b730a51c9",
+    { id:"d36", name:"3-大拉机（永雄）2号线径仪", group:"高压车间", short:"高压", model:"线径仪", entry:"57db6dd053789f5b730a51c9",
       fields:[["point01","实际线径"],["工单编号","工单编号"]] },
-    { id:"d37", name:"6-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5d74b0b64680a33005c90e90",
+    { id:"d37", name:"6-框绞机（91盘神马）", group:"高压车间", short:"高压", model:"框绞机", entry:"5d74b0b64680a33005c90e90",
       fields:[["point01","旧91盘框绞牵引线速度"]] },
-    { id:"d38", name:"7-框绞机（91盘神马）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5c588f37640fcb454e62c9ed",
+    { id:"d38", name:"7-框绞机（91盘神马）", group:"高压车间", short:"高压", model:"框绞机", entry:"5c588f37640fcb454e62c9ed",
       fields:[["point01","新91盘框绞牵引线速度"],["Master_Permit_job_30B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_30B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_24B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_24B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_18B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_18B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_12B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_12B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"],["Master_Permit_job_6B","框绞工作结束送给AGVAGV收到此信号AGV开始工作"],["AGV_work_finish_6B","AGV工作结束送给框绞框绞收到此信号框绞开始工作"]] },
-    { id:"d39", name:"1-成缆机（3600 神马）", group:"绞线成缆", short:"绞线", model:"成缆机", entry:"5bc194524f9861cb51e64f7f",
+    { id:"d39", name:"1-成缆机（3600 神马）", group:"高压车间", short:"高压", model:"成缆机", entry:"5bc194524f9861cb51e64f7f",
       fields:[["point01","线速度","m/min"],["point02","收线转速","RPM"],["point03","节距","mm"],["point04","绞合外径","mm"]] },
     { id:"d40", name:"3150成缆智能电表", group:"智能电表", short:"电表", model:"电表", entry:"54b834c147d77ff0131d5b3b",
       fields:[["point01","A相电压"],["point02","B相电压"],["point03","C相电压"],["point04","A相电流"],["point05","B相电流"],["point06","C相电流"],["point07","A相功率"],["point08","B相功率"],["point09","C相功率"],["point10","合相功率"],["point11","A相无功功率"],["point12","B相无功功率"],["point13","C相无功功率"],["point14","合相无功功率"],["point15","总有功电能"],["point16","总无功电能"]] },
-    { id:"d41", name:"2-大拉机（三普）", group:"拉丝车间", short:"拉丝", model:"大拉机", entry:"5f0bdb90b1bb2b5c807e8be8",
+    { id:"d41", name:"2-大拉机（三普）", group:"裸线车间", short:"裸线", model:"大拉机", entry:"5f0bdb90b1bb2b5c807e8be8",
       fields:[["point01","字段1"],["point02","字段2"],["point03","字段3"],["point04","字段4"]] },
     { id:"d42", name:"1-交联生产线（110KV麦拉菲尔）", group:"交联车间", short:"交联", model:"交联线", entry:"5f5c5c352e532511f4623cd6",
       fields:[["point01","1号挤出机H1温度Z5","℃"],["point02","1号挤出机H2温度Z6","℃"],["point03","1号挤出机H3温度Z7","℃"],["point04","1号挤出机H4温度Z8","℃"],["point05","1号挤出机Z1温度","℃"],["point06","1号挤出机Z2温度","℃"],["point07","1号挤出机Z3温度","℃"],["point08","1号挤出机Z4温度","℃"],["point09","2号挤出机H1温度Z8","℃"],["point10","2号挤出机H2温度Z9","℃"],["point11","2号挤出机H3温度Z10","℃"],["point12","2号挤出机Z1温度","℃"],["point13","2号挤出机Z2温度","℃"],["point14","2号挤出机Z3温度","℃"],["point15","2号挤出机Z4温度","℃"],["point16","2号挤出机Z5温度","℃"],["point17","2号挤出机Z6温度","℃"],["point18","2号挤出机Z7温度","℃"],["point19","机头温度H5","℃"],["point20","机头温度H6","℃"],["point21","3号挤出机H1温度Z5","℃"],["point22","3号挤出机H2温度Z6","℃"],["point23","3号挤出机H3温度Z7","℃"],["point24","3号挤出机H4温度Z8","℃"],["point25","3号挤出机Z1温度","℃"],["point26","3号挤出机Z2温度","℃"],["point27","3号挤出机Z3温度","℃"],["point28","3号挤出机Z4温度","℃"]] },
@@ -1042,55 +1078,55 @@
       fields:[["point01","硫化管道1温度","℃"],["point02","硫化管道2温度","℃"],["point03","硫化管道3温度","℃"],["point04","硫化管道4温度","℃"],["point05","硫化管道5温度","℃"],["point06","硫化管道6温度","℃"]] },
     { id:"d44", name:"塑缆车间3-挤出机（80加50）", group:"塑缆车间", short:"塑缆", model:"挤出机", entry:"538bc7266005a04b574bc6a4",
       fields:[["point01","牵引机线速度"],["point02","牵引机电机电流"],["point03","温区1 实际温度 P","V"],["point04","温区2 实际温度 P","V"],["point05","温区3 实际温度 P","V"],["point06","温区4 实际温度 P","V"],["point07","温区5 实际温度 P","V"],["point08","温区6 实际温度 P","V"],["point09","温区7 实际温度 P","V"],["point10","温区8 实际温度 P","V"],["point11","温区9 实际温度 P","V"],["point12","温区10 实际温度 P","V"],["point13","温区11 实际温度 P","V"],["point14","温区12 实际温度 P","V"],["point15","温区13 实际温度 P","V"],["point16","温区14 实际温度 P","V"],["point17","温区15 实际温度 P","V"],["point18","温区16 实际温度 P","V"],["point19","温区1 设定温度 S","V"],["point20","温区2 设定温度 S","V"],["point21","温区3 设定温度 S","V"],["point22","温区4 设定温度 S","V"],["point23","温区5 设定温度 S","V"],["point24","温区6 设定温度 S","V"],["point25","温区7 设定温度 S","V"],["point26","温区8 设定温度 S","V"],["point27","温区9 设定温度 S","V"],["point28","温区10 设定温度 S","V"],["point29","温区11 设定温度 S","V"],["point30","温区12 设定温度 S","V"],["point31","温区13 设定温度 S","V"],["point32","温区14 设定温度 S","V"],["point33","温区15 设定温度 S","V"],["point34","温区16 设定温度 S","V"],["point35","80挤出机螺杆转速"],["point36","80挤出机电机电流"],["point37","80挤出机机头压力"],["point38","温区1 实际温度 P","V"],["point39","温区2 实际温度 P","V"],["point40","温区3 实际温度 P","V"],["point41","温区4 实际温度 P","V"],["point42","温区5 实际温度 P","V"],["point43","温区6 实际温度 P","V"],["point44","温区7 实际温度 P","V"],["point45","温区8 实际温度 P","V"],["point46","温区9 实际温度 P","V"],["point47","温区10 实际温度 P","V"],["point48","温区11 实际温度 P","V"],["point49","温区12 实际温度 P","V"],["point50","温区13 实际温度 P","V"],["point51","温区14 实际温度 P","V"],["point52","温区15 实际温度 P","V"],["point53","温区16 实际温度 P","V"],["point54","温区1 设定温度 S","V"],["point55","温区2 设定温度 S","V"],["point56","温区3 设定温度 S","V"],["point57","温区4 设定温度 S","V"],["point58","温区5 设定温度 S","V"],["point59","温区6 设定温度 S","V"],["point60","温区7 设定温度 S","V"],["point61","温区8 设定温度 S","V"],["point62","温区9 设定温度 S","V"],["point63","温区10 设定温度 S","V"],["point64","温区11 设定温度 S","V"],["point65","温区12 设定温度 S","V"],["point66","温区13 设定温度 S","V"],["point67","温区14 设定温度 S","V"],["point68","温区15 设定温度 S","V"],["point69","温区16 设定温度 S","V"],["point70","50挤出机螺杆转速"],["point71","50挤出机电机电流"],["point72","50挤出机机头压力"]] },
-    { id:"d45", name:"1-管绞机（1加6合宁）", group:"绞线成缆", short:"绞线", model:"管绞机", entry:"54682225269dc0fb8c6b0394",
+    { id:"d45", name:"1-管绞机（1加6合宁）", group:"裸线车间", short:"裸线", model:"管绞机", entry:"54682225269dc0fb8c6b0394",
       fields:[["point01","长度"],["point02","总长度"],["point03","速度"]] },
-    { id:"d46", name:"5-框绞机（84盘合宁）", group:"绞线成缆", short:"绞线", model:"框绞机", entry:"5d44800f26a957cb605eff3f",
+    { id:"d46", name:"5-框绞机（84盘合宁）", group:"裸线车间", short:"裸线", model:"框绞机", entry:"5d44800f26a957cb605eff3f",
       fields:[["point01","自定义字段"]] },
-    { id:"d47", name:"8-挤出机（90加25普瑞斯）", group:"交联车间", short:"交联", model:"挤出机", entry:"537ade51ba892ac3f7e16e82",
+    { id:"d47", name:"8-挤出机（90加25普瑞斯）", group:"塑缆车间", short:"塑缆", model:"挤出机", entry:"537ade51ba892ac3f7e16e82",
       fields:[["QYSD","牵引速度"],["QYDL","牵引电流"],["ZJDL","主机电流"],["ZJZS","主机转速"],["WD1","温度1","℃"],["WD2","温度2","℃"],["WD3","温度3","℃"],["WD4","温度4","℃"],["WD5","温度5","℃"],["WD6","温度6","℃"],["WD7","温度7","℃"],["WD8","温度8","℃"],["WD9","温度9","℃"],["XSD","线速度"],["JMCD","计米长度"],["SCWJ","实测外径"]] },
-    { id:"d48", name:"超高压车间智能电表-灯", group:"超高压车间", short:"超高压", model:"电表", entry:"531b3b138c87e9bc9cce7fc2",
+    { id:"d48", name:"超高压车间智能电表-灯", group:"智能电表", short:"电表", model:"电表", entry:"531b3b138c87e9bc9cce7fc2",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d49", name:"超高压车间智能电表-外车", group:"超高压车间", short:"超高压", model:"电表", entry:"5b65d394a8a22d73eb4ecf7e",
+    { id:"d49", name:"超高压车间智能电表-外车", group:"智能电表", short:"电表", model:"电表", entry:"5b65d394a8a22d73eb4ecf7e",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d50", name:"超高压车间智能电表-风机", group:"超高压车间", short:"超高压", model:"电表", entry:"5bbe63ee43917fbacde67de1",
+    { id:"d50", name:"超高压车间智能电表-风机", group:"智能电表", short:"电表", model:"电表", entry:"5bbe63ee43917fbacde67de1",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d51", name:"超高压车间智能电表-AGV充电桩", group:"超高压车间", short:"超高压", model:"电表", entry:"565218b9248b0fc47983830a",
+    { id:"d51", name:"超高压车间智能电表-AGV充电桩", group:"智能电表", short:"电表", model:"电表", entry:"565218b9248b0fc47983830a",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d52", name:"超高压车间智能电表-配电室照明箱ALPD2", group:"超高压车间", short:"超高压", model:"电表", entry:"5caeacef31e5c7a1fb047d83",
+    { id:"d52", name:"超高压车间智能电表-配电室照明箱ALPD2", group:"智能电表", short:"电表", model:"电表", entry:"5caeacef31e5c7a1fb047d83",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d53", name:"超高压车间智能电表-双头大拉机", group:"超高压车间", short:"超高压", model:"电表", entry:"5f08669aac688c761ce66318",
+    { id:"d53", name:"超高压车间智能电表-双头大拉机", group:"智能电表", short:"电表", model:"电表", entry:"5f08669aac688c761ce66318",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d54", name:"超高压车间智能电表-皂化池", group:"超高压车间", short:"超高压", model:"电表", entry:"5fb46d5984ad3979f489a9dc",
+    { id:"d54", name:"超高压车间智能电表-皂化池", group:"智能电表", short:"电表", model:"电表", entry:"5fb46d5984ad3979f489a9dc",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d55", name:"超高压车间智能电表-2PDS2总线", group:"超高压车间", short:"超高压", model:"电表", entry:"5b37367bf10135840a843863",
+    { id:"d55", name:"超高压车间智能电表-2PDS2总线", group:"智能电表", short:"电表", model:"电表", entry:"5b37367bf10135840a843863",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d56", name:"超高压车间智能电表-北行车", group:"超高压车间", short:"超高压", model:"电表", entry:"50fd9ccf86cd04281f725bb7",
+    { id:"d56", name:"超高压车间智能电表-北行车", group:"智能电表", short:"电表", model:"电表", entry:"50fd9ccf86cd04281f725bb7",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d57", name:"超高压车间智能电表-中行车", group:"超高压车间", short:"超高压", model:"电表", entry:"5370ef1c6b8296ba1ff41af7",
+    { id:"d57", name:"超高压车间智能电表-中行车", group:"智能电表", short:"电表", model:"电表", entry:"5370ef1c6b8296ba1ff41af7",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d58", name:"超高压车间智能电表-南行车", group:"超高压车间", short:"超高压", model:"电表", entry:"556a5321d922e1dd997e4f70",
+    { id:"d58", name:"超高压车间智能电表-南行车", group:"智能电表", short:"电表", model:"电表", entry:"556a5321d922e1dd997e4f70",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d59", name:"超高压车间智能电表-现有200加120挤出机", group:"超高压车间", short:"超高压", model:"电表", entry:"531d1486d96eb0ba3079ff16",
+    { id:"d59", name:"超高压车间智能电表-现有200加120挤出机", group:"智能电表", short:"电表", model:"电表", entry:"531d1486d96eb0ba3079ff16",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d60", name:"超高压车间智能电表-包装区加大AGV充电电源", group:"超高压车间", short:"超高压", model:"电表", entry:"54c7ff8f62d9f19259c68838",
+    { id:"d60", name:"超高压车间智能电表-包装区加大AGV充电电源", group:"智能电表", short:"电表", model:"电表", entry:"54c7ff8f62d9f19259c68838",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d61", name:"超高压车间智能电表-3号220kv VCV收线加空压机加轨道车加联控大厅", group:"超高压车间", short:"超高压", model:"电表", entry:"5ca89880835370711ed7e0af",
+    { id:"d61", name:"超高压车间智能电表-3号220kv VCV收线加空压机加轨道车加联控大厅", group:"智能电表", short:"电表", model:"电表", entry:"5ca89880835370711ed7e0af",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d62", name:"超高压车间智能电表-老氩弧焊和绕包线", group:"超高压车间", short:"超高压", model:"电表", entry:"5faeb192878da21c31a92832",
+    { id:"d62", name:"超高压车间智能电表-老氩弧焊和绕包线", group:"智能电表", short:"电表", model:"电表", entry:"5faeb192878da21c31a92832",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d63", name:"超高压车间智能电表-老91盘绞机", group:"超高压车间", short:"超高压", model:"电表", entry:"5724eaaf9dde7d1249d6dfb1",
+    { id:"d63", name:"超高压车间智能电表-老91盘绞机", group:"智能电表", short:"电表", model:"电表", entry:"5724eaaf9dde7d1249d6dfb1",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d64", name:"超高压车间智能电表-现有3600成缆机", group:"超高压车间", short:"超高压", model:"电表", entry:"52d6720692483c41f4f9b212",
+    { id:"d64", name:"超高压车间智能电表-现有3600成缆机", group:"智能电表", short:"电表", model:"电表", entry:"52d6720692483c41f4f9b212",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d65", name:"超高压车间智能电表-新增91盘绞机", group:"超高压车间", short:"超高压", model:"电表", entry:"590e82d39fcacb90e9fd0bb8",
+    { id:"d65", name:"超高压车间智能电表-新增91盘绞机", group:"智能电表", short:"电表", model:"电表", entry:"590e82d39fcacb90e9fd0bb8",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d66", name:"超高压车间智能电表-现有搬迁氩弧焊机加小AGV充电加龙门吊", group:"超高压车间", short:"超高压", model:"电表", entry:"594199b04552675ec38050f7",
+    { id:"d66", name:"超高压车间智能电表-现有搬迁氩弧焊机加小AGV充电加龙门吊", group:"智能电表", short:"电表", model:"电表", entry:"594199b04552675ec38050f7",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d67", name:"超高压车间智能电表-2PDS1总线", group:"超高压车间", short:"超高压", model:"电表", entry:"5e4cf6498be8ef979135df5d",
+    { id:"d67", name:"超高压车间智能电表-2PDS1总线", group:"智能电表", short:"电表", model:"电表", entry:"5e4cf6498be8ef979135df5d",
       fields:[["piont01","总有功电能（一次侧)"],["piont02","A相 相电压有效值（一次侧)"],["piont03","B相 相电压有效值（一次侧)"],["piont04","C相 相电压有效值（一次侧)"],["piont05","A相电流有效值（一次侧)"],["piont06","B相电流有效值（一次侧)"],["piont07","C相电流有效值（一次侧)"],["piont08","合相视在功率（一次侧)"],["piont09","合相功率因数"],["piont10","频率"],["piont11","Ct 电流变比"]] },
-    { id:"d68", name:"1-立塔生产线（麦拉菲尔）", group:"超高压车间", short:"超高压", model:"立塔线", entry:"51328492624cb443d94d3fb9",
+    { id:"d68", name:"1-立塔生产线（麦拉菲尔）", group:"高压车间", short:"高压", model:"立塔线", entry:"51328492624cb443d94d3fb9",
       fields:[["point01","VCV内屏蔽温度Ex1 Z1","℃"],["point02","VCV内屏蔽温度Ex1 Z2","℃"],["point03","VCV内屏蔽温度Ex1 Z3","℃"],["point04","VCV内屏蔽温度Ex1 Z4","℃"],["point05","VCV内屏蔽温度Ex1 H1","℃"],["point06","VCV内屏蔽温度Ex1 H2","℃"],["point07","VCV内屏蔽温度Ex1 H3","℃"],["point08","VCV内屏蔽温度Ex1 H4","℃"],["point09","VCV绝缘温度Ex2 Z1","℃"],["point10","VCV绝缘温度Ex2 Z2","℃"],["point11","VCV绝缘温度Ex2 Z3","℃"],["point12","VCV绝缘温度Ex2 Z4","℃"],["point13","VCV绝缘温度Ex2 Z5","℃"],["point14","VCV绝缘温度Ex2 Z6","℃"],["point15","VCV绝缘温度Ex2 H1","℃"],["point16","VCV绝缘温度Ex2 H2","℃"],["point17","VCV绝缘温度Ex2 H3","℃"],["point18","VCV绝缘温度Ex2 H5","℃"],["point19","VCV绝缘温度Ex2 H6","℃"],["point20","VCV外屏蔽温度Ex3 Z1","℃"],["point21","VCV外屏蔽温度Ex3 Z2","℃"],["point22","VCV外屏蔽温度Ex3 Z3","℃"],["point23","VCV外屏蔽温度Ex3 Z4","℃"],["point24","VCV外屏蔽温度Ex3 H1","℃"],["point25","VCV外屏蔽温度Ex3 H2","℃"],["point26","VCV外屏蔽温度Ex3 H3","℃"],["point27","VCV外屏蔽温度Ex3 H4","℃"],["point28","VCV氮气压力","bar"],["point29","VCV硫化管温度 Z1","℃"],["point30","VCV硫化管温度 Z2","℃"],["point31","VCV硫化管温度 Z3","℃"],["point32","VCV硫化管温度 Z4","℃"],["point33","VCV硫化管温度 Z5","℃"],["point34","VCV线速度","m/min"],["point35","VCV总生产计米（Total Production）"],["point36","VCV外屏蔽Y轴左实际值"],["point37","VCV外屏蔽X轴左实际值"],["point38","VCV外屏蔽Y轴右实际值"],["point39","VCV外屏蔽X轴右实际值"],["point40","VCV绝缘Y轴左实际值"],["point41","VCV绝缘X轴左实际值"],["point42","VCV绝缘Y轴右实际值"],["point43","VCV绝缘X轴右实际值"],["point44","VCV内屏蔽Y轴左实际值"],["point45","VCV内屏蔽X轴左实际值"],["point46","VCV内屏蔽Y轴右实际值"],["point47","VCV内屏蔽X轴右实际值"],["point48","VCV导体直径"],["point49","VCV导体椭圆度"],["point50","VCV线缆热直径"],["point51","VCV线缆椭圆度"],["point52","VCV扫描器1油温"],["point53","VCV扫描器2油温"],["point54","VCV外屏蔽层平均厚度"],["point55","VCV外屏蔽层偏心值"],["point56","VCV外屏蔽层偏心角度"],["point57","VCV绝缘层平均厚度"],["point58","VCV绝缘层偏心值"],["point59","VCV绝缘层偏心角度"],["point60","VCV内屏蔽层平均厚度"],["point61","VCV内屏蔽层偏心值"],["point62","VCV内屏蔽层偏心角度"],["point63","CCV内屏蔽温度Ex1 Z1","℃"],["point64","CCV内屏蔽温度Ex1 Z2","℃"],["point65","CCV内屏蔽温度Ex1 Z3","℃"],["point66","CCV内屏蔽温度Ex1 Z4","℃"],["point67","CCV内屏蔽温度Ex1 Z5","℃"],["point68","CCV内屏蔽温度Ex1 Z6","℃"],["point69","CCV内屏蔽温度Ex1 Z7","℃"],["point70","CCV内屏蔽温度Ex1 Z8","℃"],["point71","CCV绝缘温度Ex2 Z1","℃"],["point72","CCV绝缘温度Ex2 Z2","℃"],["point73","CCV绝缘温度Ex2 Z3","℃"],["point74","CCV绝缘温度Ex2 Z4","℃"],["point75","CCV绝缘温度Ex2 Z5","℃"],["point76","CCV绝缘温度Ex2 Z6","℃"],["point77","CCV绝缘温度Ex2 Z7","℃"],["point78","CCV绝缘温度Ex2 Z8","℃"],["point79","CCV绝缘温度Ex2 Z9","℃"],["point80","CCV绝缘温度Ex2 H1","℃"],["point81","CCV绝缘温度Ex2 H2","℃"],["point82","CCV外屏蔽温度Ex3 Z1","℃"],["point83","CCV外屏蔽温度Ex3 Z2","℃"],["point84","CCV外屏蔽温度Ex3 Z3","℃"],["point85","CCV外屏蔽温度Ex3 Z4","℃"],["point86","CCV外屏蔽温度Ex3 Z5","℃"],["point87","CCV外屏蔽温度Ex3 Z6","℃"],["point88","CCV外屏蔽温度Ex3 Z7","℃"],["point89","CCV外屏蔽温度Ex3 Z8","℃"],["point90","CCV氮气压力","bar"],["point91","CCV硫化管温度 Z1","℃"],["point92","CCV硫化管温度 Z2","℃"],["point93","CCV硫化管温度 Z3","℃"],["point94","CCV硫化管温度 Z4","℃"],["point95","CCV硫化管温度 Z5","℃"],["point96","CCV硫化管温度 Z6","℃"],["point97","CCV硫化管温度 Z7","℃"],["point98","CCV线速度","m/min"],["point99","CCV生产计米（Prod.Length)"]] },
-    { id:"d69", name:"2-立塔生产线（特乐斯特）", group:"超高压车间", short:"超高压", model:"立塔线", entry:"5bb57147451ef491f9ef605e",
+    { id:"d69", name:"2-立塔生产线（特乐斯特）", group:"高压车间", short:"高压", model:"立塔线", entry:"5bb57147451ef491f9ef605e",
       fields:[["point01","生产线速度"],["point02","内屏挤出机转速"],["point03","绝缘挤出机转速"],["point04","外屏挤出机转速"],["point05","放线架1速度"],["point06","放线架1转矩"],["point07","放线架2速度"],["point08","放线架2转矩"],["point42","内屏1区温度","℃"],["point43","内屏2区温度","℃"],["point44","内屏3区温度","℃"],["point45","内屏4区温度","℃"],["point46","内屏5区温度","℃"],["point47","内屏6区温度","℃"],["point48","内屏7区温度","℃"],["point49","绝缘挤出机转矩"],["point50","绝缘熔融压力1"],["point51","绝缘熔融温度","℃"],["point52","绝缘1区温度","℃"],["point53","绝缘2区温度","℃"],["point54","绝缘3区温度","℃"],["point55","绝缘4区温度","℃"],["point56","绝缘5区温度","℃"],["point57","绝缘6区温度","℃"],["point58","绝缘7区温度","℃"],["point59","绝缘8区温度","℃"],["point60","绝缘9区温度","℃"],["point61","绝缘10区温度","℃"],["point62","绝缘11区温度","℃"],["point63","外屏挤出机转矩"],["point64","外屏熔融压力1"],["point65","外屏熔融温度","℃"],["point66","外屏1区温度","℃"],["point67","外屏2区温度","℃"],["point68","外屏3区温度","℃"],["point69","外屏4区温度","℃"],["point70","外屏5区温度","℃"],["point71","外屏6区温度","℃"],["point72","外屏7区温度","℃"],["point73","机头1区温度","℃"],["point74","机头2区温度","℃"],["point75","机头3区温度","℃"],["point76","机头4区温度","℃"],["point77","机头5区温度","℃"],["point78","交联管1区温度","℃"],["point79","交联管2区温度","℃"],["point80","交联管3区温度","℃"],["point81","交联管4区温度","℃"],["point82","交联管5区温度","℃"],["point83","交联管6区温度","℃"],["point84","交联管7区温度","℃"],["point85","管道氮气压力"],["point86","管道氮气消耗"],["point87","管道氮气消耗总量"],["point88","氮气清洁入口温度","℃"],["point89","氮气清洁出口温度","℃"],["point90","氮气清洁冷却水入口温度","℃"],["point91","压力回转仓压力"],["point92","电缆拉力"],["point93","产品冷却水入口温度","℃"],["point94","产品冷却水水位","m"],["point95","产品冷却水溢流1温度","℃"],["point96","产品冷却水溢流1水位"],["point97","产品冷却水溢流2温度","℃"],["point98","产品冷却水溢流2水位"],["point99","产品冷却水水泵1功率"],["point100","产品冷却水水泵2功率"],["point101","过渡段处冷却水温度","℃"],["point121","收线架1转速"],["point122","收线架1转矩"],["point123","收线架2转速"],["point124","收线架2转矩"],["point125","导体直径"],["point126","导体直径_X轴"],["point127","导体直径_Y轴"],["point128","电缆热外径"],["point129","电缆热外径_X轴"],["point130","电缆热外径_Y轴"],["point131","电缆热外径偏差"],["point132","电缆冷外径"],["point133","电缆冷外径_X轴"],["point134","电缆冷外径_Y轴"],["point135","电缆冷外径偏差"],["point136","内屏厚度"],["point137","内屏最小厚度"],["point138","内屏最大厚度"],["point139","内屏厚度_X轴"],["point140","内屏厚度_Y轴"],["point141","内屏偏心值"],["point142","内屏同心度"],["point143","内屏偏心角度"],["point144","内屏厚度偏差"],["point145","内屏厚度_X轴_左"],["point146","内屏厚度_X轴_右"],["point147","内屏厚度_Y轴_左"],["point148","内屏厚度_Y轴_右"],["point149","绝缘厚度"],["point150","绝缘最小厚度"],["point151","绝缘最大厚度"],["point152","绝缘厚度_X轴"],["point153","绝缘厚度_Y轴"],["point154","绝缘偏心值"],["point155","绝缘同心度"],["point156","绝缘偏心角度"],["point157","绝缘厚度偏差"],["point158","绝缘厚度_X轴_左"],["point159","绝缘厚度_X轴_右"],["point160","绝缘厚度_Y轴_左"],["point161","绝缘厚度_Y轴_右"],["point162","外屏厚度"],["point163","外屏最小厚度"],["point164","外屏最大厚度"],["point165","外屏厚度_X轴"],["point166","外屏厚度_Y轴"],["point167","外屏偏心值"],["point168","外屏同心度"],["point169","外屏偏心角度"],["point170","外屏厚度偏差"],["point171","外屏厚度_X轴_左"],["point172","外屏厚度_X轴_右"],["point173","外屏厚度_Y轴_左"],["point174","外屏厚度_Y轴_右"],["point175","总体厚度"],["point176","总体厚度_X轴"],["point177","总体厚度_Y轴"],["point178","总体偏心值"],["point179","总体同心度"],["point180","总体偏心角度"],["point181","总体厚度偏差"],["point182","总体厚度_X轴_左"],["point183","总体厚度_X轴_右"],["point184","总体厚度_Y轴_左"],["point185","总体厚度_Y轴_右"],["point191","电缆型号"],["point192","材料处理干燥温度","℃"],["point193","材料处理负载"],["point194","内屏干燥温度","℃"],["point195","外屏干燥温度","℃"],["point196","放线计米长度"],["point197","收线计米长度"],["point198","产品计米长度"],["point199","辅助计米长度"]] }
   ];
 
@@ -1163,7 +1199,7 @@
     if (device.id === "d01") {
       base["3"] = 5; base["4"] = 5; base["2"] = 1200; base.test_1 = 1500;
       base["5"] = 30; base["6"] = 32; base["7"] = 35;
-      base["8"] = 120; base["9"] = 110; base["10"] = 100;
+      base["8"] = 120; base["9"] = 110;
     }
     var recs = [];
     for (var i = 0; i < N; i++) {
@@ -1188,10 +1224,10 @@
     } else if (sc === "single") {
       last.point42 = 95;                        // 仅 1 个点越限
     } else if (sc === "kzrun") {
-      prev["13"] = 1; last["13"] = 1;           // 绕包3变频故障，运行中
+      prev["12"] = 1; last["12"] = 1;           // 绕包3变频故障（1号铠装字段12），运行中
     } else if (sc === "kzidle") {
       recs.forEach(function (x) { x["3"] = 0; });   // 线速度 0 → 待机
-      prev["13"] = 1; last["13"] = 1;
+      prev["12"] = 1; last["12"] = 1;
     }
     return recs;
   }
@@ -1222,7 +1258,9 @@
     warnInfo: null,
     warnNotified: new Map(),
     warnMap: new Map(),      /* 全部设备的最近一次预警评估结果：id -> res（含非当前设备） */
-    warnProbing: false
+    warnProbing: false,
+    mesFetching: false,      /* 正在读取 MES 设备异常报警（避免并发重复请求） */
+    mesHandledAt: 0          /* 最近一次成功读取 MES 已处理状态的时间 */
   };
 
   const els = {
@@ -1455,12 +1493,14 @@
   }
 
   /* ===================== 设备预警引擎 =====================
-     规则来自《设备预警范围建议.xlsx》（基于 10 台设备历史数采数据标定）：
+     规则以《设备预警判断值一览.xlsx》（2026-12-27 最新版）为准：8 台设备 127 条规则
      · 仅“在线”设备参与判定（离线 / 时钟异常 / 停更不预警，避免旧数据误报）
-     · 运行类设备只在运行态判温度 / 电流；待机只显示数据、不预警
-     · 运行态温度 / 电流需连续 2 个采样点同方向越限才成立；启动 30 分钟内不判下限
-     · 铠装机变频故障位仅运行中 =1 立即报警，待机时 =1 残留不报
-     · 过滤 >1000℃ 等传感器异常值（如 35KV 150_9 区曾出现 3280.7）
+     · 运行中判定（R2）：运行态判温度 / 电流，需连续 2 个采样点同方向越限才成立；待机不判
+     · 挤出机（SV2）：运行且设定值 SV>0 时按 SV±10℃ 预警 / ±15℃ 严重；PV=0 视为无效样本；连续 2 点
+     · 任何状态判定（ANY2，麦拉菲尔立塔）：待机也判，绝对上限，连续 2 点越限才成立
+     · 铠装机报警位（ALM）：运行中（线速度字段3 > 1）=1 立即严重报警，待机残留不报
+     · 启动 30 分钟内不判温度下限
+     · 110KV 麦拉菲尔（2 条规则）已不在最新表内，不再预警；过滤 >1000℃ 等传感器异常值
   */
   var WARN_RULES = (function () {
     function C(k, label, wl, wh, sl, sh, unit) {
@@ -1468,9 +1508,10 @@
     }
     var R = {};
 
-    /* 1-立塔生产线（麦拉菲尔）：无运行样本，任意状态只判“绝对上限”，单点即报 */
+    /* 1-立塔生产线（麦拉菲尔）：任何状态都判定（ANY2 绝对上限，连续 2 个采样点越限才成立）；
+       氮气压力 point28 仅在运行中（point34 > 0.05）判定，同样连续 2 点 */
     R.d68 = {
-      mode: "always", confirm: 1, temp: true,
+      mode: "always", confirm: 2, temp: true,
       runLabel: "VCV线速度 point34 > 0.05 m/min",
       run: function (r) { return num(r.point34) > 0.05; },
       checks: [
@@ -1492,71 +1533,15 @@
         C("point06", "VCV内屏蔽温度Ex1 H2", null, 40, null, 50),
         C("point07", "VCV内屏蔽温度Ex1 H3", null, 40, null, 50),
         C("point08", "VCV内屏蔽温度Ex1 H4", null, 40, null, 50),
-        C("point15", "VCV绝缘温度Ex2 H1", null, 40, null, 50),
-        C("point16", "VCV绝缘温度Ex2 H2", null, 40, null, 50),
-        C("point17", "VCV绝缘温度Ex2 H3", null, 40, null, 50),
-        C("point18", "VCV绝缘温度Ex2 H5", null, 40, null, 50),
-        C("point19", "VCV绝缘温度Ex2 H6", null, 40, null, 50),
-        C("point24", "VCV外屏蔽温度Ex3 H1", null, 40, null, 50),
-        C("point25", "VCV外屏蔽温度Ex3 H2", null, 40, null, 50),
-        C("point26", "VCV外屏蔽温度Ex3 H3", null, 40, null, 50),
-        C("point27", "VCV外屏蔽温度Ex3 H4", null, 40, null, 50),
         C("point29", "VCV硫化管温度 Z1", null, 60, null, 80),
         C("point30", "VCV硫化管温度 Z2", null, 60, null, 80),
         C("point31", "VCV硫化管温度 Z3", null, 60, null, 80),
         C("point32", "VCV硫化管温度 Z4", null, 60, null, 80),
         C("point33", "VCV硫化管温度 Z5", null, 60, null, 80)
       ],
+      runConfirm: 2,
       runChecks: [C("point28", "VCV氮气压力", 5, null, 2, null, "bar")],
-      note: "无运行样本，仅启用绝对上限（Z 区 70/85℃、H 区 40/50℃、硫化管 60/80℃）；氮气压力仅运行态判断"
-    };
-
-    /* 1-交联生产线（110KV 麦拉菲尔）：无运行信号 / 未投用，仅异常温升上限，单点即报 */
-    R.d42 = {
-      mode: "always", confirm: 1, temp: true,
-      checks: [
-        C("point01", "1号挤出机H1温度Z5", null, 60, null, 80),
-        C("point02", "1号挤出机H2温度Z6", null, 60, null, 80),
-        C("point03", "1号挤出机H3温度Z7", null, 60, null, 80),
-        C("point04", "1号挤出机H4温度Z8", null, 60, null, 80),
-        C("point05", "1号挤出机Z1温度", null, 60, null, 80),
-        C("point06", "1号挤出机Z2温度", null, 60, null, 80),
-        C("point07", "1号挤出机Z3温度", null, 60, null, 80),
-        C("point08", "1号挤出机Z4温度", null, 60, null, 80),
-        C("point09", "2号挤出机H1温度Z8", null, 60, null, 80),
-        C("point10", "2号挤出机H2温度Z9", null, 60, null, 80),
-        C("point11", "2号挤出机H3温度Z10", null, 60, null, 80),
-        C("point12", "2号挤出机Z1温度", null, 60, null, 80),
-        C("point13", "2号挤出机Z2温度", null, 60, null, 80),
-        C("point14", "2号挤出机Z3温度", null, 60, null, 80),
-        C("point15", "2号挤出机Z4温度", null, 60, null, 80),
-        C("point16", "2号挤出机Z5温度", null, 60, null, 80),
-        C("point17", "2号挤出机Z6温度", null, 60, null, 80),
-        C("point18", "2号挤出机Z7温度", null, 60, null, 80),
-        C("point19", "机头温度H5", null, 60, null, 80),
-        C("point20", "机头温度H6", null, 60, null, 80),
-        C("point21", "3号挤出机H1温度Z5", null, 60, null, 80),
-        C("point22", "3号挤出机H2温度Z6", null, 60, null, 80),
-        C("point23", "3号挤出机H3温度Z7", null, 60, null, 80),
-        C("point24", "3号挤出机H4温度Z8", null, 60, null, 80),
-        C("point25", "3号挤出机Z1温度", null, 60, null, 80),
-        C("point26", "3号挤出机Z2温度", null, 60, null, 80),
-        C("point27", "3号挤出机Z3温度", null, 60, null, 80),
-        C("point28", "3号挤出机Z4温度", null, 60, null, 80)
-      ],
-      note: "未投用（历史 19~30℃），仅异常温升上限 60/80℃"
-    };
-    R.d43 = {
-      mode: "always", confirm: 1, temp: true,
-      checks: [
-        C("point01", "硫化管道1温度", null, 50, null, 70),
-        C("point02", "硫化管道2温度", null, 50, null, 70),
-        C("point03", "硫化管道3温度", null, 50, null, 70),
-        C("point04", "硫化管道4温度", null, 50, null, 70),
-        C("point05", "硫化管道5温度", null, 50, null, 70),
-        C("point06", "硫化管道6温度", null, 50, null, 70)
-      ],
-      note: "未投用（历史 7~17℃），仅异常温升上限 50/70℃"
+      note: "任何状态都判（待机也判），连续 2 个采样点越限才成立：Ex1 Z 区 70/85℃、Ex1 H 区 40/50℃、硫化管 60/80℃；氮气压力仅运行态（point34>0.05）连续 2 点低于 5/2 bar"
     };
 
     /* 2-立塔生产线（特乐斯特）：运行态 + 连续 2 个采样点越限 */
@@ -1690,7 +1675,7 @@
           };
         });
       })(),
-      note: "仅 80 挤出机温区 1~5、9~12 有效，按设定值 SV±10℃ 预警 / ±15℃ 严重；50 挤出机及失效温区不判"
+      note: "仅 80 挤出机温区 1~5、9~12 有效，按设定值 SV±10℃ 预警 / ±15℃ 严重（PV=0 且 SV>0 视为无效样本）；50 挤出机及失效温区不判"
     };
 
     /* 8-挤出机（90加25 普瑞斯）：温度 WD1~WD9 恒为 0，不启用温度预警；仅监控运行电流 */
@@ -1712,11 +1697,12 @@
       run: function (r) { return num(r["3"]) > 1; },
       checks: [],
       alarmChecks: [
-        { k: "11", label: "绕包1变频故障" },
-        { k: "12", label: "绕包2变频故障" },
-        { k: "13", label: "绕包3变频故障" }
+        { k: "10", label: "绕包1变频故障" },
+        { k: "11", label: "绕包2变频故障" },
+        { k: "12", label: "绕包3变频故障" },
+        { k: "13", label: "牵引变频故障" }
       ],
-      note: "待机时故障位残留 =1 不报警；运行中 =1 立即报警"
+      note: "待机时故障位残留 =1 不报警；运行中 =1 立即报警（字段 10=绕包1 11=绕包2 12=绕包3 13=牵引）"
     };
     R.d02 = {
       mode: "run",
@@ -1734,6 +1720,88 @@
 
     return R;
   })();
+
+  /* ===================== MES 已处理报警联动 =====================
+     MES「设备异常报警」流程表单（entry 54cbfd38882936a2e3ece6f1）由报警扫描器自动生成，人工填写“处理情况”。
+     当报警的“处理情况 = 是”时，大屏不再显示对应参数的警告：
+       · 对应关系：报警设备 + 参数（异常参数文本中的字段名，如 point42 / ZJDL）+ 方向（超上限 / 低于下限）+ 级别（严重 / 预警）
+       · 同一组合只看“报警时间”最新的一条 MES 记录：最新一条已处理 → 隐藏；最新一条未处理 → 正常显示
+       · 读取 MES 失败时保留上一次结果，不影响大屏自身的预警计算 */
+  var MES_ALARM_API = "https://shurui.online-office.net/openapi/v1/app/57e86192d98eef89294bc107/entry/54cbfd38882936a2e3ece6f1/data";
+  var MES_ALARM_F = {
+    time: "_widget_1798166444650",     /* 报警时间 */
+    device: "_widget_1798166444450",   /* 报警设备 */
+    param: "_widget_1798166444467",    /* 异常参数：参数名（pointXX） 当前值 …｜红色·严重·超上限（…）｜样本时间 … */
+    handled: "_widget_1798166444723"   /* 处理情况：是 / 空 */
+  };
+  var mesHandled = new Map();          /* key=device|字段|方向|级别 -> true=最新一条报警已处理 */
+  var mesHandledSig = "";
+
+  function mesAlarmKey(deviceName, k, dir, level) {
+    /* 设备名忽略空格差异（如“90加25 普瑞斯”与“90加25普瑞斯”视为同一台） */
+    return String(deviceName || "").replace(/\s+/g, "") + "|" + k + "|" +
+      (dir === "hi" || dir === "lo" ? dir : "") + "|" +
+      (level === "sev" || level === "warn" ? level : "");
+  }
+
+  function parseMesAlarm(rec) {
+    if (!rec) return null;
+    var text = String(rec[MES_ALARM_F.param] || "");
+    var device = String(rec[MES_ALARM_F.device] || "").trim();
+    if (!device || !text) return null;
+    var dir = text.indexOf("超上限") > -1 ? "hi" : (text.indexOf("低于下限") > -1 ? "lo" : "");
+    var level = text.indexOf("严重") > -1 ? "sev" : (text.indexOf("预警") > -1 ? "warn" : "");
+    /* 字段名：（point42） 当前值；报警位类文案（如“绕包3变频故障 = 1”）取不到字段名时用参数名兜底 */
+    var m = /（([^（）]+)）\s*当前值/.exec(text);
+    var head = text.split("｜")[0].split("|")[0].split(" 当前值")[0].split(" = ")[0].trim();
+    var label = head.replace(/（[^（）]*）\s*$/, "").trim();
+    if (!m && !label) return null;
+    var hv = rec[MES_ALARM_F.handled];
+    if (hv && typeof hv === "object") hv = hv.name || hv.value || "";
+    return {
+      device: device, k: m ? m[1].trim() : "", label: label, dir: dir, level: level,
+      handled: String(hv == null ? "" : hv).trim() === "是",
+      time: String(rec[MES_ALARM_F.time] || ""),
+      ctime: String(rec.createTime || rec.create_time || "")
+    };
+  }
+
+  function buildMesHandledMap(rows) {
+    var list = (rows || []).map(parseMesAlarm).filter(Boolean);
+    list.sort(function (a, b) {
+      if (a.time !== b.time) return a.time < b.time ? 1 : -1;
+      return a.ctime < b.ctime ? 1 : (a.ctime > b.ctime ? -1 : 0);
+    });
+    var map = new Map();
+    list.forEach(function (r) {
+      /* 字段名与参数名各记一份：同一组合只取最新一条报警 */
+      [r.k, r.label].forEach(function (name) {
+        if (!name) return;
+        var key = mesAlarmKey(r.device, name, r.dir, r.level);
+        if (!map.has(key)) map.set(key, r.handled);
+      });
+    });
+    return map;
+  }
+
+  function applyMesHandled(device, res) {
+    if (!res || !res.items || !res.items.length || !mesHandled.size) return res;
+    var mdev = String((device && device.name) || "").trim();
+    var kept = res.items.filter(function (it) {
+      if (mesHandled.get(mesAlarmKey(mdev, it.k, it.dir, it.level)) === true) return false;
+      if (it.label && mesHandled.get(mesAlarmKey(mdev, it.label, it.dir, it.level)) === true) return false;
+      return true;
+    });
+    if (kept.length === res.items.length) return res;
+    res.items = kept;
+    res.sevCount = kept.filter(function (it) { return it.level === "sev"; }).length;
+    res.warnCount = kept.length - res.sevCount;
+    res.sig = kept.map(function (it) { return it.k + ":" + it.level + ":" + it.dir; }).sort().join("|");
+    if (!kept.length) {
+      res.state = (res.rule && res.rule.mode === "run" && res.running === false) ? "idle" : "ok";
+    }
+    return res;
+  }
 
   function fmtWarnNum(v) {
     if (!isFinite(v)) return "--";
@@ -1845,7 +1913,7 @@
           var sc = rule.svChecks[s];
           var sv = num(latest[sc.sv]);
           var pv2 = num(latest[sc.k]);
-          if (!(sv > 0) || !isValidWarnValue(pv2, true)) continue;
+          if (!(sv > 0) || pv2 === 0 || !isValidWarnValue(pv2, true)) continue;   /* PV=0 且 SV>0 视为无效样本 */
           var dyn = { k: sc.k, label: sc.label, wl: sv - 10, wh: sv + 10, sl: sv - 15, sh: sv + 15, unit: "℃" };
           var cur2 = breachInfo(pv2, dyn);
           if (!cur2) continue;
@@ -1854,7 +1922,7 @@
             if (!prev || !rule.run(prev)) continue;
             var psv = num(prev[sc.sv]);
             var ppv = num(prev[sc.k]);
-            if (!(psv > 0) || !isValidWarnValue(ppv, true)) continue;
+            if (!(psv > 0) || ppv === 0 || !isValidWarnValue(ppv, true)) continue;
             var pdyn = { k: sc.k, label: sc.label, wl: psv - 10, wh: psv + 10, sl: psv - 15, sh: psv + 15, unit: "℃" };
             var pbi2 = breachInfo(ppv, pdyn);
             if (!pbi2 || pbi2.dir !== cur2.dir) continue;
@@ -1888,6 +1956,8 @@
     res.warnCount = items.length - res.sevCount;
     res.sig = items.map(function (it) { return it.k + ":" + it.level + ":" + it.dir; }).sort().join("|");
     res.state = items.length ? "alert" : (rule.mode === "run" && running === false ? "idle" : "ok");
+    /* MES 设备异常报警“处理情况 = 是”的对应参数不再显示警告 */
+    applyMesHandled(device, res);
     return res;
   }
 
@@ -1905,10 +1975,24 @@
     heroTagText: document.getElementById("heroWarnText")
   };
 
+  /* MES · 设备预警（设备异常报警流程待办）：点击大屏报警参数可直达处理 */
+  var MES_ALARM_URL = "https://shurui.online-office.net/team/app/57e86192d98eef89294bc107/flow/todo";
+  function openMesAlarm() {
+    var w = null;
+    try { w = window.open(MES_ALARM_URL, "_blank"); } catch (e) { }
+    if (w) {
+      try { w.opener = null; } catch (e2) { }
+    } else {
+      try { location.href = MES_ALARM_URL; } catch (e3) { }
+    }
+  }
+
   if (warnEls.items) {
     warnEls.items.addEventListener("click", function (e) {
       var b = e.target && e.target.closest ? e.target.closest(".wb-item") : null;
-      if (b && b.dataset.key) focusWarnField(b.dataset.key);
+      if (!b || !b.dataset.key) return;
+      focusWarnField(b.dataset.key);   /* 当前页定位到对应参数卡 */
+      openMesAlarm();                  /* 新窗口打开 MES 设备预警待办 */
     });
   }
   if (warnEls.pill) {
@@ -1921,6 +2005,11 @@
       });
       if (target) switchDevice(target, false, true);
     });
+  }
+  if (warnEls.heroTag) {
+    warnEls.heroTag.style.cursor = "pointer";
+    warnEls.heroTag.title = "点击跳转 MES · 设备预警（设备异常报警待办）";
+    warnEls.heroTag.addEventListener("click", function () { openMesAlarm(); });
   }
 
   function escHtml(s) {
@@ -1973,7 +2062,8 @@
         var shown = res.items.slice(0, 3);
         warnEls.items.innerHTML = shown.map(function (it) {
           return '<button type="button" class="wb-item ' + it.level + '" data-key="' + escHtml(it.k) +
-            '" title="' + escHtml(it.detail) + '"><i>' + it.lvText + "</i>" + escHtml(it.shortText) + "</button>";
+            '" title="' + escHtml(it.detail) + ' · 点击跳转 MES 设备预警"><i>' + it.lvText + "</i>" +
+            '<span class="wb-txt">' + escHtml(it.text) + '</span><span class="wb-go">MES↗</span></button>';
         }).join("") + (res.items.length > shown.length
           ? '<span class="wb-more">+' + (res.items.length - shown.length) + " 项</span>" : "");
         var recs = activeRecords();
@@ -2025,10 +2115,10 @@
       return "【" + it.lvText + "】" + escHtml(it.shortText);
     });
     var sub = shown.join("；") + (res.items.length > shown.length ? "；等共 " + res.items.length + " 项" : "") +
-      "<br>点击通知可定位到异常参数";
+      "<br>点击通知跳转到 MES · 设备预警（待办处理）";
     toast("alert", "WARNING · " + escHtml(device.name) + " 设备预警", sub, {
       duration: 12000,
-      onClick: function () { focusWarnField(res.items[0].k); }
+      onClick: function () { focusWarnField(res.items[0].k); openMesAlarm(); }
     });
   }
 
@@ -2111,6 +2201,84 @@
     }
   }
 
+  async function fetchMesAlarmRows() {
+    var body = { limit: 100, skip: 0, sort: {} };
+    body.sort[MES_ALARM_F.time] = "desc";
+    var attempts = [];
+    [state.authHeader,
+      { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+      { "Content-Type": "application/json", "api-key": API_KEY }].forEach(function (h) {
+      if (h && !attempts.some(function (x) { return JSON.stringify(x) === JSON.stringify(h); })) attempts.push(h);
+    });
+    var lastErr = null;
+    for (var i = 0; i < attempts.length; i++) {
+      for (var t = 0; t < 2; t++) {
+        try {
+          return await requestOnce({ apiUrl: MES_ALARM_API }, body, attempts[i], 12000);
+        } catch (e) {
+          if (e && e.empty) return [];
+          lastErr = e;
+          if (e && e.rateLimited) { await sleep(900); continue; }
+          break;
+        }
+      }
+    }
+    throw lastErr || new Error("MES 报警读取失败");
+  }
+
+  /* 已处理状态变化后，用缓存数据重算全部设备的预警（不额外请求数采接口、不重复弹通知） */
+  function reapplyWarnHandled() {
+    if (WARN_TEST) return;
+    var d = activeDevice();
+    var recs = activeRecords();
+    if (d && WARN_RULES[d.id] && recs && recs.length) {
+      var res = evaluateDeviceWarnings(d, recs);
+      state.warnInfo = res;
+      if (res.items && res.items.length) state.warnNotified.set(d.id, res.sig);
+      else state.warnNotified.delete(d.id);
+      renderWarnUI(d, res, false);
+    }
+    Object.keys(WARN_RULES).forEach(function (id) {
+      if (id === state.activeId) return;
+      var dev = DEVICES.find(function (x) { return x.id === id; });
+      var sr = state.series.get(id);
+      if (!dev || !sr || !sr.records || !sr.records.length) return;
+      var r2 = evaluateDeviceWarnings(dev, sr.records);
+      if (r2.items && r2.items.length) {
+        state.warnMap.set(id, r2);
+        state.warnNotified.set(id, r2.sig);
+      } else {
+        state.warnMap.delete(id);
+        state.warnNotified.delete(id);
+      }
+    });
+    refreshWarnPillAndTitle(state.warnInfo);
+    renderNav();
+  }
+
+  async function refreshMesHandled() {
+    if (WARN_TEST || state.mesFetching) return;
+    state.mesFetching = true;
+    try {
+      var rows = await fetchMesAlarmRows();
+      var map = buildMesHandledMap(rows);
+      var sig = [];
+      map.forEach(function (v, k) { sig.push(k + "=" + (v ? 1 : 0)); });
+      sig.sort();
+      var newsig = sig.join(";");
+      state.mesHandledAt = Date.now();
+      if (newsig !== mesHandledSig) {
+        mesHandled = map;
+        mesHandledSig = newsig;
+        reapplyWarnHandled();
+      }
+    } catch (e) {
+      /* 读取 MES 失败：保留上一次联动结果，大屏预警照常显示 */
+    } finally {
+      state.mesFetching = false;
+    }
+  }
+
   async function fetchRecords(device, limit) {
     if (WARN_TEST && device.id === WARN_TEST.id) {
       var _t0 = performance.now();
@@ -2167,31 +2335,65 @@
   }
 
   /* ===================== 设备列表 ===================== */
+  /* 车间分组与顺序同百数“数采模块”左侧目录（塑缆车间 → 高压车间 → 交联车间 → BV车间 → 裸线车间 → 智能电表） */
+  var GROUP_ORDER = ["塑缆车间", "高压车间", "交联车间", "BV车间", "裸线车间", "智能电表"];
+  var GROUP_SHORT = { "塑缆车间": "塑缆", "高压车间": "高压", "交联车间": "交联", "BV车间": "BV", "裸线车间": "裸线", "智能电表": "电表" };
+
+  function groupRank(g) {
+    var i = GROUP_ORDER.indexOf(g);
+    return i < 0 ? 99 : i;
+  }
+
   function visibleDevices() {
     var kw = state.keyword.trim().toLowerCase();
-    return DEVICES.filter(function (d) {
+    var list = DEVICES.filter(function (d) {
       if (state.filter !== "all" && d.group !== state.filter) return false;
       if (!kw) return true;
-      return (d.name + " " + d.code + " " + d.group).toLowerCase().indexOf(kw) > -1;
+      return (d.name + " " + d.code + " " + d.group + " " + d.short).toLowerCase().indexOf(kw) > -1;
     });
+    list.sort(function (a, b) {
+      var ga = groupRank(a.group), gb = groupRank(b.group);
+      if (ga !== gb) return ga - gb;
+      return a.code < b.code ? -1 : a.code > b.code ? 1 : 0;
+    });
+    return list;
   }
 
   function renderChips() {
     var groups = [{ id: "all", label: "全部", n: DEVICES.length }];
     var seen = {};
-    DEVICES.forEach(function (d) {
-      if (seen[d.group]) return;
-      seen[d.group] = true;
-      groups.push({
-        id: d.group,
-        label: d.short || d.group,
-        n: DEVICES.filter(function (x) { return x.group === d.group; }).length
-      });
+    GROUP_ORDER.concat(DEVICES.map(function (d) { return d.group; })).forEach(function (g) {
+      if (!g || seen[g]) return;
+      seen[g] = true;
+      var n = DEVICES.filter(function (x) { return x.group === g; }).length;
+      if (n) groups.push({ id: g, label: GROUP_SHORT[g] || g, n: n });
     });
     els.chips.innerHTML = groups.map(function (g) {
-      return '<div class="chip ' + (state.filter === g.id ? "active" : "") + '" data-filter="' + g.id + '">' +
-        g.label + "<b>" + g.n + "</b></div>";
+      return '<div class="chip ' + (state.filter === g.id ? "active" : "") + '" data-filter="' + escHtml(g.id) + '">' +
+        escHtml(g.label) + "<b>" + g.n + "</b></div>";
     }).join("");
+  }
+
+  function devHtml(d, i) {
+    var st = state.status.get(d.id) || { text: "待接入", cls: "wait" };
+    var isOn = st.cls === "on";
+    var _wd = state.warnMap.get(d.id);
+    var hasWarn = !!(_wd && _wd.items && _wd.items.length);
+    return '<div class="dev ' + (d.id === state.activeId ? "active " : "") + (isOn ? "is-on " : "") +
+      (hasWarn ? "has-warn " : "") +
+      '" data-id="' + d.id + '" style="animation-delay:' + Math.min(i * 18, 300) + 'ms">' +
+      '<span class="dev-idx">' + d.code.replace("EQ-", "") + "</span>" +
+      "<div>" +
+      '<div class="dev-name">' + escHtml(d.name) + "</div>" +
+      '<div class="dev-sub">' + escHtml(d.group) + " · " + escHtml(d.model || d.template.toUpperCase()) + "</div>" +
+      "</div>" +
+      '<div class="dev-right">' +
+      '<span class="dev-warn">WARN</span>' +
+      '<span class="sig"><i></i><i></i><i></i></span>' +
+      '<span class="dot ' + st.cls + '"></span>' +
+      '<span class="dev-state ' + st.cls + '">' + st.text + "</span>" +
+      "</div>" +
+      "</div>";
   }
 
   function renderNav() {
@@ -2199,49 +2401,48 @@
     els.devCount.textContent = list.length + " / " + DEVICES.length;
 
     if (!list.length) {
+      els.devList.dataset.sig = "";
       els.devList.innerHTML = '<div class="empty-card" style="grid-column:1/-1">没有匹配的设备<br>换个关键词试试</div>';
       return;
     }
 
-    var sig = list.map(function (d) { return d.id; }).join(",");
+    var groups = [];
+    var gmap = {};
+    list.forEach(function (d) {
+      var g = d.group || "其他";
+      if (!gmap[g]) { gmap[g] = { name: g, items: [] }; groups.push(gmap[g]); }
+      gmap[g].items.push(d);
+    });
+
+    var sig = groups.map(function (g) {
+      return g.name + ":" + g.items.map(function (d) { return d.id; }).join(".");
+    }).join("|");
     if (els.devList.dataset.sig === sig) {
-      for (var k = 0; k < list.length; k++) {
-        var el = els.devList.children[k];
-        if (!el) break;
-        var stk = state.status.get(list[k].id) || { text: "待接入", cls: "wait" };
-        el.classList.toggle("active", list[k].id === state.activeId);
+      list.forEach(function (d) {
+        var el = els.devList.querySelector('.dev[data-id="' + d.id + '"]');
+        if (!el) return;
+        var stk = state.status.get(d.id) || { text: "待接入", cls: "wait" };
+        el.classList.toggle("active", d.id === state.activeId);
         el.classList.toggle("is-on", stk.cls === "on");
-        var _wk = state.warnMap.get(list[k].id);
+        var _wk = state.warnMap.get(d.id);
         el.classList.toggle("has-warn", !!(_wk && _wk.items && _wk.items.length));
         var dk = el.querySelector(".dot");
         var sk = el.querySelector(".dev-state");
         if (dk) dk.className = "dot " + stk.cls;
         if (sk) { sk.className = "dev-state " + stk.cls; sk.textContent = stk.text; }
-      }
+      });
       return;
     }
     els.devList.dataset.sig = sig;
 
-    els.devList.innerHTML = list.map(function (d, i) {
-      var st = state.status.get(d.id) || { text: "待接入", cls: "wait" };
-      var isOn = st.cls === "on";
-      var _wd = state.warnMap.get(d.id);
-      var hasWarn = !!(_wd && _wd.items && _wd.items.length);
-      return '<div class="dev ' + (d.id === state.activeId ? "active " : "") + (isOn ? "is-on " : "") +
-        (hasWarn ? "has-warn " : "") +
-        '" data-id="' + d.id + '" style="animation-delay:' + Math.min(i * 18, 300) + 'ms">' +
-        '<span class="dev-idx">' + d.code.replace("EQ-", "") + "</span>" +
-        "<div>" +
-        '<div class="dev-name">' + d.name + "</div>" +
-        '<div class="dev-sub">' + d.group + " · " + (d.model || d.template.toUpperCase()) + "</div>" +
-        "</div>" +
-        '<div class="dev-right">' +
-        '<span class="dev-warn">WARN</span>' +
-        '<span class="sig"><i></i><i></i><i></i></span>' +
-        '<span class="dot ' + st.cls + '"></span>' +
-        '<span class="dev-state ' + st.cls + '">' + st.text + "</span>" +
-        "</div>" +
-        "</div>";
+    var searching = !!state.keyword.trim();
+    var idx = -1;
+    els.devList.innerHTML = groups.map(function (g) {
+      return '<section class="dev-group">' +
+        '<div class="dev-group-head"><i class="gi"></i><span>' + escHtml(g.name) + '</span><i class="gl"></i><em>' +
+        (searching ? "匹配 " : "") + g.items.length + " 台</em></div>" +
+        g.items.map(function (d) { idx++; return devHtml(d, idx); }).join("") +
+        "</section>";
     }).join("");
   }
 
@@ -2409,7 +2610,8 @@
       return '<article class="metric' + (wi ? (wi.level === "sev" ? " sev" : " warn") : "") +
         '" data-key="' + f.key + '" style="--d:' + Math.min(i * 16, 420) + 'ms">' +
         '<div class="m-top"><span class="m-label">' + f.label + '</span>' +
-        (wi ? '<span class="m-warn-tag ' + wi.level + '">' + (wi.level === "sev" ? "严重" : "预警") + '</span>' : "") +
+        (wi ? '<span class="m-warn-tag ' + wi.level + '">' + (wi.level === "sev" ? "严重" : "预警") + '</span>' +
+              '<span class="m-go" role="button" title="点击跳转 MES 设备预警（设备异常报警待办）">MES↗</span>' : "") +
         '<span class="m-idx">' + f.key + "</span></div>" +
         '<div class="m-val">' + text + (f.unit ? "<em>" + f.unit + "</em>" : "") + "</div>" +
         '<div class="m-bot">' + deltaHtml + "</div>" +
@@ -2894,7 +3096,7 @@
     state.probing = true;
     state.probedAt = Date.now();
 
-    /* 有预警规则的 10 台设备交给 probeWarn 按 SAMPLE_SIZE 拉取并评估，这里不重复请求 */
+    /* 有预警规则的 8 台设备交给 probeWarn 按 SAMPLE_SIZE 拉取并评估，这里不重复请求 */
     var rest = DEVICES.filter(function (d) { return d.id !== state.activeId && !WARN_RULES[d.id]; });
     var queue = rest.slice();
 
@@ -2924,7 +3126,7 @@
 
   /* ===================== 全设备预警巡检 =====================
      背景：原来只有“当前选中设备”每 60 秒刷新并评估预警，其它设备即使越限也没有任何提示。
-     现在每 60 秒对 10 台有预警规则的设备各取 SAMPLE_SIZE 条评估：
+     现在每 60 秒对 8 台有预警规则的设备各取 SAMPLE_SIZE 条评估：
        · 左侧设备列表：任意设备有预警都会亮红色左描边 + WARN 徽标；
        · 新出现的非当前设备预警：弹出红色通知，点击通知直接切到该设备；
        · 预警持续且内容不变不重复弹；预警消失 / 恢复后清除记录，下次再出现重新弹；
@@ -3074,6 +3276,9 @@
 
   els.chartTabs.addEventListener("scroll", syncTabOverflow, { passive: true });
   els.metricGrid.addEventListener("scroll", updateGridFade, { passive: true });
+  els.metricGrid.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".m-go")) openMesAlarm();
+  });
 
   els.chartTabs.addEventListener("wheel", function (e) {
     var el = els.chartTabs;
@@ -3364,7 +3569,9 @@
 
     loadActive({ toast: false, warnNotify: true });
     if (!WARN_TEST) {
-      setTimeout(probeWarn, 1600);   // 启动后先巡检 10 台目标设备（含非当前设备）
+      refreshMesHandled();           // 读取 MES 设备异常报警“处理情况”，已处理的报警大屏不再显示
+      setInterval(refreshMesHandled, 15 * 1000);
+      setTimeout(probeWarn, 1600);   // 启动后先巡检 8 台目标设备（含非当前设备）
       setTimeout(probeRest, 2200);   // 再探测其余设备的在线状态
     }
 
@@ -3373,6 +3580,7 @@
       if (document.hidden || WARN_TEST) return;
       state.countdown = REFRESH_SEC;
       if (!state.loading) refreshActive(false);
+      refreshMesHandled();
       setTimeout(probeWarn, 800);
     });
 
@@ -3388,7 +3596,10 @@
   window.__screen = {
     state: state, devices: DEVICES, templates: TEMPLATES, activeRecords: activeRecords,
     warnRules: WARN_RULES, evalWarnings: evaluateDeviceWarnings, fmtWarnNum: fmtWarnNum,
-    probeWarn: probeWarn, warnMap: state.warnMap
+    probeWarn: probeWarn, warnMap: state.warnMap,
+    mesHandledMap: function () { return mesHandled; },
+    mesHandledSig: function () { return mesHandledSig; },
+    refreshMesHandled: refreshMesHandled, reapplyWarnHandled: reapplyWarnHandled
   };
 })();
 </script>
